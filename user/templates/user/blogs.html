@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <section class="page-container custom-container">
+        {% include 'navbar.html' %}
+        <div class="about-page-heading blog-page-heading">
+            <h1 class="text-bg">Thought Leadership</h1>
+            <p>Our blog section is designed to keep you informed and inspired. From the latest industry trends to expert
+                insights on home textiles and décor, we cover a wide range of topics that matter to your business.
+                Whether you're looking for tips on sustainable sourcing, market updates, or in-depth articles on design
+                and innovation, our blog is your go-to resource for staying ahead in the competitive world of textiles.
+                Explore, learn, and elevate your brand with actionable knowledge.</p>
+        </div>
+        <div class="blog-body">
+            {% for blog in current_page.object_list %}
+                <div class="blog-thumb">
+                    <img loading="lazy" src="{{ blog.image.url }}" alt="">
+                    <a href="{% url 'blog-detail' slug=blog.slug %}" class="blog-desc">
+                        <h5>{{ blog.title }}</h5>
+                        <p>{{ blog.subtitle }}</p>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="blog-foot">
+            {% if current_page.has_previous %}
+                <a href="{% url 'blogs' %}?page={{ current_page.previous_page_number }}" class="tzi-btn gradient-btn">Previous</a>
+            {% endif %}
+            {% if current_page.has_next %}
+                <a href="{% url 'blogs' %}?page={{ current_page.next_page_number }}" class="tzi-btn gradient-btn">Next</a>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

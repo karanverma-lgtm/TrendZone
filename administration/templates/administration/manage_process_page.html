@@ -1,0 +1,247 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% block content %}
+    <div class="page-body">
+        <div class="page-body-top">
+            <div class="page-name">
+                <div class="page-name-ico">
+                    <svg width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M31 16.4414C31 19.3092 30.1496 22.1127 28.5563 24.4972C26.963 26.8817 24.6984 28.7402 22.0489 29.8377C19.3994 30.9351 16.4839 31.2223 13.6712 30.6628C10.8585 30.1033 8.27482 28.7223 6.24696 26.6944C4.2191 24.6666 2.83811 22.0829 2.27862 19.2702C1.71913 16.4575 2.00628 13.542 3.10375 10.8925C4.20122 8.24297 6.05972 5.97838 8.44424 4.3851C10.8287 2.79182 13.6322 1.94141 16.5 1.94141"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M31 1.94141L16.5 16.4414" stroke="white" stroke-width="3" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                        <path d="M22.2998 1.94141H30.9998V10.6414" stroke="white" stroke-width="3"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>Process Page Content</span>
+            </div>
+        </div>
+        <div class="information-container">
+            <form class="information-form" action="{% url 'manage-processes' %}" method="post">
+                {% csrf_token %}
+                {{ header_form.non_field_errors }}
+                <div class="information-textarea">
+                    {{ header_form.title.errors }}
+                    <label for="{{ header_form.title.id_for_label }}">Title</label>
+                    {{ header_form.title }}
+                </div>
+                <div class="information-textarea">
+                    {{ header_form.short_description.errors }}
+                    <label for="{{ header_form.short_description.id_for_label }}">Short Description</label>
+                    {{ header_form.short_description }}
+                </div>
+                <div class="information-textarea">
+                    {{ header_form.page_content.errors }}
+                    <label for="{{ header_form.page_content.id_for_label }}">Page Content</label>
+                    {{ header_form.page_content }}
+                </div>
+                <div class="information-submit">
+                    <button type="submit" class="br-btn br-btn-gradient-right">Update</button>
+                </div>
+            </form>
+        </div>
+        <div class="page-table">
+            <div class="tableWrapper">
+                <div class="table-container">
+                    <div class="table-label">
+                        <span>Process Page - 4</span>
+                    </div>
+                    <div class="data-table-overflow">
+                        <table class="table data-table">
+                            <thead class="data-table-head">
+                            <tr>
+                                <th scope="col">S.No.</th>
+                                <th scope="col">Step Heading</th>
+                                <th scope="col">Testimonial Heading</th>
+                                <th scope="col">View Details</th>
+                                <th scope="col">Edit</th>
+                            </tr>
+                            </thead>
+                            <tbody class="data-table-body">
+                            {% for process in processes %}
+                                <tr>
+                                    <td>{{ process.step_number }}</td>
+                                    <td>{{ process.step_title }}</td>
+                                    <td>{{ process.testimonial_heading }}</td>
+                                    <td>
+                                        <button class="item-view" data-bs-toggle="modal"
+                                                data-bs-target="#viewReview{{ process.id }}">
+                                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M2.99154 15.4211C2.89084 15.1498 2.89084 14.8513 2.99154 14.5801C3.97235 12.2019 5.63721 10.1685 7.77506 8.73764C9.91291 7.30681 12.4275 6.54297 15 6.54297C17.5724 6.54297 20.087 7.30681 22.2249 8.73764C24.3627 10.1685 26.0276 12.2019 27.0084 14.5801C27.1091 14.8513 27.1091 15.1498 27.0084 15.4211C26.0276 17.7992 24.3627 19.8326 22.2249 21.2635C20.087 22.6943 17.5724 23.4581 15 23.4581C12.4275 23.4581 9.91291 22.6943 7.77506 21.2635C5.63721 19.8326 3.97235 17.7992 2.99154 15.4211Z"
+                                                      stroke="black" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                                <path d="M15 18.625C17.002 18.625 18.625 17.002 18.625 15C18.625 12.998 17.002 11.375 15 11.375C12.998 11.375 11.375 12.998 11.375 15C11.375 17.002 12.998 18.625 15 18.625Z"
+                                                      stroke="black" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="table-btn item-edit" data-bs-toggle="modal"
+                                                data-bs-target="#editReview{{ process.id }}">
+                                            <svg width="27" height="27" viewBox="0 0 27 27" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M5.56624 6.96289H4.15744C3.41017 6.96289 2.6935 7.2684 2.1651 7.81221C1.6367 8.35603 1.33984 9.0936 1.33984 9.86267V22.9117C1.33984 23.6807 1.6367 24.4183 2.1651 24.9621C2.6935 25.5059 3.41017 25.8114 4.15744 25.8114H16.8366C17.5839 25.8114 18.3006 25.5059 18.829 24.9621C19.3574 24.4183 19.6542 23.6807 19.6542 22.9117V21.4618"
+                                                      stroke="#252525" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                                <path d="M18.2483 4.06302L22.4747 8.41268M24.4259 6.36109C24.9807 5.79005 25.2924 5.01557 25.2924 4.208C25.2924 3.40044 24.9807 2.62595 24.4259 2.05492C23.871 1.48389 23.1185 1.16309 22.3338 1.16309C21.5491 1.16309 20.7966 1.48389 20.2417 2.05492L8.38672 14.2122V18.5619H12.6131L24.4259 6.36109Z"
+                                                      stroke="#252525" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block page_modals %}
+    <!-- View Review Modal -->
+    {% for process in processes %}
+        <div class="modal fade" id="viewReview{{ process.id }}" tabindex="-1" aria-labelledby="viewReviewLabel"
+             aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content">
+                    <div class="custom-modal-header modal-header">
+                        <div class="page-body-top">
+                            <div class="page-name">
+                                <div class="page-name-ico modal-ico fill-primary">
+                                    <svg width="33" height="33" viewBox="0 0 33 33" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M31 16.4414C31 19.3092 30.1496 22.1127 28.5563 24.4972C26.963 26.8817 24.6984 28.7402 22.0489 29.8377C19.3994 30.9351 16.4839 31.2223 13.6712 30.6628C10.8585 30.1033 8.27482 28.7223 6.24696 26.6944C4.2191 24.6666 2.83811 22.0829 2.27862 19.2702C1.71913 16.4575 2.00628 13.542 3.10375 10.8925C4.20122 8.24297 6.05972 5.97838 8.44424 4.3851C10.8287 2.79182 13.6322 1.94141 16.5 1.94141"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M31 1.94141L16.5 16.4414" stroke="white" stroke-width="3"
+                                              stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M22.2998 1.94141H30.9998V10.6414" stroke="white" stroke-width="3"
+                                              stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="custom-modal-title">View Content</span>
+                            </div>
+                            <button type="button" class="page-name-ico modal-ico fill-secondary" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                <svg width="31" height="31" viewBox="0 0 31 31" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15.5 29.25C23.0939 29.25 29.25 23.0939 29.25 15.5C29.25 7.90608 23.0939 1.75 15.5 1.75C7.90608 1.75 1.75 7.90608 1.75 15.5C1.75 23.0939 7.90608 29.25 15.5 29.25Z"
+                                          stroke="white" stroke-width="3" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M19.625 11.375L11.375 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.375 11.375L19.625 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="custom-modal-body modal-body">
+                        <div class="information-container">
+                            <div class="information-form">
+                                <div class="information-textarea information-view">
+                                    <span>Step</span>
+                                    <div><p>{{ process.step_number }}</p></div>
+                                </div>
+                                <div class="information-textarea information-view">
+                                    <span>Page Content</span>
+                                    <div class="product-description">
+                                        {{ process.page_content | safe }}
+                                    </div>
+                                </div>
+                                <div class="information-textarea information-view">
+                                    <span>Testimonial Heading</span>
+                                    <div><p><b>{{ process.testimonial_heading }}</b></p></div>
+                                </div>
+                                <div class="information-textarea information-view">
+                                    <span>Testimoni</span>
+                                    <div class="product-description">
+                                        {{ process.testimonial }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    <!-- Edit Conetnt Modal -->
+    {% for form in forms %}
+        <div class="modal fade" id="editReview{{ form.instance.id }}" tabindex="-1" aria-labelledby="editReviewLabel"
+             aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content">
+                    <div class="custom-modal-header modal-header">
+                        <div class="page-body-top">
+                            <div class="page-name">
+                                <div class="page-name-ico modal-ico fill-primary">
+                                    <svg width="33" height="33" viewBox="0 0 33 33" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M31 16.4414C31 19.3092 30.1496 22.1127 28.5563 24.4972C26.963 26.8817 24.6984 28.7402 22.0489 29.8377C19.3994 30.9351 16.4839 31.2223 13.6712 30.6628C10.8585 30.1033 8.27482 28.7223 6.24696 26.6944C4.2191 24.6666 2.83811 22.0829 2.27862 19.2702C1.71913 16.4575 2.00628 13.542 3.10375 10.8925C4.20122 8.24297 6.05972 5.97838 8.44424 4.3851C10.8287 2.79182 13.6322 1.94141 16.5 1.94141"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M31 1.94141L16.5 16.4414" stroke="white" stroke-width="3"
+                                              stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M22.2998 1.94141H30.9998V10.6414" stroke="white" stroke-width="3"
+                                              stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="custom-modal-title">Edit Content</span>
+                            </div>
+                            <button type="button" class="page-name-ico modal-ico fill-secondary" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                <svg width="31" height="31" viewBox="0 0 31 31" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15.5 29.25C23.0939 29.25 29.25 23.0939 29.25 15.5C29.25 7.90608 23.0939 1.75 15.5 1.75C7.90608 1.75 1.75 7.90608 1.75 15.5C1.75 23.0939 7.90608 29.25 15.5 29.25Z"
+                                          stroke="white" stroke-width="3" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M19.625 11.375L11.375 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.375 11.375L19.625 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="custom-modal-body modal-body">
+                        <form class="information-form" action="{% url 'update-processes' %}" method="post">
+                            {% csrf_token %}
+                            {{ form.non_field_errors }}
+                            {{ form.id_for_ref }}
+                            <div class="information-textarea">
+                                {{ form.step_title.errors }}
+                                <label for="{{ form.step_title.id_for_label }}">Step {{ form.instance.step_number }}</label>
+                                {{ form.step_title }}
+                            </div>
+                            <div class="information-textarea">
+                                {{ form.page_content.errors }}
+                                <label for="{{ form.page_content.id_for_label }}">Page Content</label>
+                                {{ form.page_content }}
+                            </div>
+                            <div class="information-textarea">
+                                {{ form.testimonial_heading.errors }}
+                                <label for="{{ form.testimonial_heading.id_for_label }}">Testimonial Heading</label>
+                                {{ form.testimonial_heading }}
+                            </div>
+                            <div class="information-textarea">
+                                {{ form.testimonial.errors }}
+                                <label for="{{ form.testimonial.id_for_label }}">Testimoni</label>
+                                {{ form.testimonial }}
+                            </div>
+                            <div class="information-submit">
+                                <button type="submit" class="br-btn br-btn-gradient-right">Update</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}

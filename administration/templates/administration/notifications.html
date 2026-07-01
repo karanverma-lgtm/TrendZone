@@ -1,0 +1,46 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% block content %}
+    <div class="page-body notification-body">
+        <div class="page-body-top add-form-top">
+            <div class="page-name">
+                <div class="page-name-ico fill-primary">
+                    <svg width="31" height="33" viewBox="0 0 31 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6.50683 10.498C6.50683 8.1116 7.45483 5.82292 9.14229 4.13546C10.8297 2.448 13.1184 1.5 15.5049 1.5C17.8913 1.5 20.18 2.448 21.8674 4.13546C23.5549 5.82292 24.5029 8.1116 24.5029 10.498C24.5029 20.9957 29.0019 23.9951 29.0019 23.9951H2.00781C2.00781 23.9951 6.50683 20.9957 6.50683 10.498Z"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.957 29.9922C13.208 30.4487 13.5771 30.8295 14.0255 31.0947C14.474 31.3599 14.9855 31.4999 15.5065 31.4999C16.0275 31.4999 16.5389 31.3599 16.9874 31.0947C17.4359 30.8295 17.8049 30.4487 18.0559 29.9922"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>Notification</span>
+            </div>
+            <button type="button" class="page-name-ico modal-ico fill-secondary" onclick="window.history.back()">
+                <svg width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13.5 25L2 13.5L13.5 2" stroke="white" stroke-width="3" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                    <path d="M25 13.5H2" stroke="white" stroke-width="3" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="notification-container">
+            {% for notification in notifications %}
+                {% if notification.type == 'message' %}
+                    <div class="notification">
+                        <span>You have a new query from {{ notification.message.name }} <a
+                                href="{% url 'manage-messages' %}">Click to View.</a></span>
+                    </div>
+                {% endif %}
+                {% if notification.type == 'job_application' %}
+                    <div class="notification">
+                        <span>You have a new job application from {{ notification.name }} <a
+                                href="{% url 'manage-careers' %}">Click to View.</a></span>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="information-submit notification-clear">
+            <a href="{% url 'clear-notifications' %}" class="br-btn br-btn-secondary">Clear</a>
+        </div>
+    </div>
+{% endblock %}

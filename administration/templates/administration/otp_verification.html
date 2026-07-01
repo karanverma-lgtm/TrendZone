@@ -1,0 +1,22 @@
+{% extends 'login_template.html' %}
+{% load static %}
+{% block content %}
+    <h1>Verification Code Sent!</h1>
+    <p>Kindly enter the 4 digit verification code sent to your registered email ID to set a new password</p>
+    <form action="{% url 'otp-verification' %}" method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {{ form.secret_key }}
+        <div class="otp-container">
+            <span>Enter Verification Code</span>
+            <div class="ap-otp-inputs" data-username="otibij" data-channel="email" data-nonce="0-8bf87e338f"
+                 data-length="6" data-form="registration">
+                {{ form.otp1 }}
+                {{ form.otp2 }}
+                {{ form.otp3 }}
+                {{ form.otp4 }}
+            </div>
+        </div>
+        <button type="submit" class="br-btn br-btn-login">Submit</button>
+    </form>
+{% endblock %}

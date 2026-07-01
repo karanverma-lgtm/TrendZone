@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load tz %}
+{% load static %}
+{% block content %}
+    <section class="article-page-container page-container custom-container">
+        {% include 'navbar.html' %}
+        <div class="article-page-top gsap-top-animation">
+            <div class="article-heading">
+                <div class="article-title">
+                    <h1 class="text-overflow">{{ blog.title }}</h1>
+                    <h3 class="text-overflow">{{ blog.subtitle }}</h3>
+                </div>
+                <div class="article-share">
+                    <button class="tzi-btn blog-share-btn" onclick="shareBlog()">
+                        <svg width="48" height="57" viewBox="0 0 48 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M38.8978 0C33.9049 0 29.8296 4.07531 29.8296 9.06818C29.8296 10.1198 30.0239 11.1232 30.3559 12.0639L15.0534 21.6989C13.4569 20.3006 11.3817 19.4318 9.10236 19.4318C4.10949 19.4318 0.0341797 23.5071 0.0341797 28.5C0.0341797 33.4929 4.10949 37.5682 9.10236 37.5682C11.3856 37.5682 13.4761 36.7037 15.0736 35.3011L30.3559 44.9158C30.0198 45.8616 29.8296 46.8735 29.8296 47.9318C29.8296 52.9247 33.9049 57 38.8978 57C43.8907 57 47.966 52.9247 47.966 47.9318C47.966 42.9389 43.8907 38.8636 38.8978 38.8636C35.8904 38.8636 33.2219 40.3412 31.5704 42.6083L16.7739 33.2972C17.6511 31.9021 18.1705 30.263 18.1705 28.5C18.1705 26.7309 17.6567 25.0807 16.7739 23.6825L31.5704 14.3714C33.2211 16.6459 35.8847 18.1364 38.8978 18.1364C43.8907 18.1364 47.966 14.0611 47.966 9.06818C47.966 4.07531 43.8907 0 38.8978 0Z"
+                                  fill="url(#paint0_linear_608_3443)"/>
+                            <defs>
+                                <linearGradient id="paint0_linear_608_3443" x1="-14.2835" y1="33.2025" x2="60.7366"
+                                                y2="33.2025" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#008AFF"/>
+                                    <stop offset="0.472972" stop-color="#BA75FF"/>
+                                    <stop offset="0.778839" stop-color="#F924FF"/>
+                                    <stop offset="0.9999" stop-color="#00FFE9"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="article-info">
+                <span>By {{ blog.writer }}</span>
+                <span>| {{ blog.added_on | date }}</span>
+            </div>
+        </div>
+        <div class="article-banner gsap-top-animation">
+            <img loading="lazy" src="{{ blog.image.url }}" alt="blog banner">
+        </div>
+        <div class="article-body gsap-top-animation summer-container">
+            {{ blog.content | safe }}
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% load static %}
+<nav class="tzi-navbar">
+    <a href="{% url 'index' %}" class="web-logo">
+        <img src="{% static 'assets/images/logo.png' %}" alt="logo">
+    </a>
+    <button class="tzi-btn nav-btn {% if show_light_nav_button %}index-sidebar-open{% endif %}"
+            onclick="sidebarToggleOpen()">
+        <img class="nav-toggle" src="{% static 'assets/images/nav-open.png' %}" alt="nav-option">
+    </button>
+
+</nav>

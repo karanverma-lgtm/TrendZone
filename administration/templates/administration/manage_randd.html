@@ -1,0 +1,47 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% block content %}
+    <div class="page-body">
+        <div class="page-body-top">
+            <div class="page-name">
+                <div class="page-name-ico">
+                    <svg width="39" height="44" viewBox="0 0 39 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M25.5 2.48828V10.3216C25.5 11.3604 25.9126 12.3566 26.6472 13.0911C27.3817 13.8256 28.3779 14.2383 29.4167 14.2383H37.25"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6.44158 39.6966C6.7845 40.2906 7.27737 40.7841 7.8709 41.1277C8.46442 41.4714 9.13778 41.6532 9.82362 41.6549H33.3334C34.3722 41.6549 35.3684 41.2423 36.1029 40.5078C36.8374 39.7733 37.2501 38.777 37.2501 37.7383V12.2799L27.4584 2.48828H9.83341C8.79465 2.48828 7.79843 2.90093 7.06391 3.63545C6.3294 4.36996 5.91675 5.36618 5.91675 6.40495V12.2799"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15.7083 33.8223L12.7708 30.8848" stroke="white" stroke-width="3"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7.875 31.8633C11.1197 31.8633 13.75 29.233 13.75 25.9883C13.75 22.7436 11.1197 20.1133 7.875 20.1133C4.63033 20.1133 2 22.7436 2 25.9883C2 29.233 4.63033 31.8633 7.875 31.8633Z"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>Strategic Research & Development Page Content</span>
+            </div>
+        </div>
+        <div class="information-container">
+            <form class="information-form" action="{% url 'manage-randd' %}" method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="information-textarea">
+                    {{ form.title.errors }}
+                    <label for="{{ form.title.id_for_label }}">Title</label>
+                    {{ form.title }}
+                </div>
+                <div class="information-textarea">
+                    {{ form.short_description.errors }}
+                    <label for="{{ form.short_description.id_for_label }}">Short Description</label>
+                    {{ form.short_description }}
+                </div>
+                <div class="information-textarea">
+                    {{ form.page_content.errors }}
+                    <label for="{{ form.page_content.id_for_label }}">Page Content</label>
+                    {{ form.page_content }}
+                </div>
+                <div class="information-submit">
+                    <button type="submit" class="br-btn br-btn-gradient-right">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

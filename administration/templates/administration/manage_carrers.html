@@ -1,0 +1,511 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% block content %}
+    <div class="page-body">
+        <div class="page-body-top">
+            <div class="page-name">
+                <div class="page-name-ico">
+                    <svg width="37" height="34" viewBox="0 0 37 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.3704 18.7363H18.3867" stroke="white" stroke-width="3" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                        <path d="M24.9186 8.91534V5.64126C24.9186 4.77292 24.5736 3.94015 23.9596 3.32614C23.3456 2.71213 22.5128 2.36719 21.6445 2.36719H15.0963C14.228 2.36719 13.3952 2.71213 12.7812 3.32614C12.1672 3.94015 11.8223 4.77292 11.8223 5.64126V8.91534"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M34.7407 20.375C29.8833 23.5819 24.1909 25.2915 18.3704 25.2915C12.5498 25.2915 6.85743 23.5819 2 20.375"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M31.4667 8.91406H5.27407C3.46585 8.91406 2 10.3799 2 12.1881V28.5585C2 30.3667 3.46585 31.8326 5.27407 31.8326H31.4667C33.2749 31.8326 34.7407 30.3667 34.7407 28.5585V12.1881C34.7407 10.3799 33.2749 8.91406 31.4667 8.91406Z"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>Careers</span>
+            </div>
+        </div>
+        <div style="margin-bottom: 2rem;" class="page-table">
+            <div class="tableWrapper">
+                <div class="table-container">
+                    <div class="table-label career-tabel-label">
+                        <span>Current Openings</span>
+                    </div>
+                    <div class="data-table-overflow">
+                        <table class="table data-table">
+                            <thead class="data-table-head">
+                            <tr>
+                                <th scope="col">S.No.</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Added On</th>
+                                <th scope="col">Added By</th>
+                                <th scope="col">View All Details</th>
+                                <th scope="col">Edit</th>
+                            </tr>
+                            </thead>
+                            <tbody class="data-table-body">
+                            {% for co in current_openings %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ co.title }}</td>
+                                    <td>{{ co.created_at | date }}</td>
+                                    <td>{{ co.added_by.full_name }}</td>
+                                    <td>
+                                        <button class="item-view" data-bs-toggle="modal"
+                                                data-bs-target="#viewOpenings{{ co.id }}">
+                                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M2.99154 15.4211C2.89084 15.1498 2.89084 14.8513 2.99154 14.5801C3.97235 12.2019 5.63721 10.1685 7.77506 8.73764C9.91291 7.30681 12.4275 6.54297 15 6.54297C17.5724 6.54297 20.087 7.30681 22.2249 8.73764C24.3627 10.1685 26.0276 12.2019 27.0084 14.5801C27.1091 14.8513 27.1091 15.1498 27.0084 15.4211C26.0276 17.7992 24.3627 19.8326 22.2249 21.2635C20.087 22.6943 17.5724 23.4581 15 23.4581C12.4275 23.4581 9.91291 22.6943 7.77506 21.2635C5.63721 19.8326 3.97235 17.7992 2.99154 15.4211Z"
+                                                      stroke="black" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                                <path d="M15 18.625C17.002 18.625 18.625 17.002 18.625 15C18.625 12.998 17.002 11.375 15 11.375C12.998 11.375 11.375 12.998 11.375 15C11.375 17.002 12.998 18.625 15 18.625Z"
+                                                      stroke="black" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="table-btn item-edit" data-bs-toggle="modal"
+                                                data-bs-target="#editOpenings{{ co.id }}">
+                                            <svg width="27" height="27" viewBox="0 0 27 27" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M5.56624 6.96289H4.15744C3.41017 6.96289 2.6935 7.2684 2.1651 7.81221C1.6367 8.35603 1.33984 9.0936 1.33984 9.86267V22.9117C1.33984 23.6807 1.6367 24.4183 2.1651 24.9621C2.6935 25.5059 3.41017 25.8114 4.15744 25.8114H16.8366C17.5839 25.8114 18.3006 25.5059 18.829 24.9621C19.3574 24.4183 19.6542 23.6807 19.6542 22.9117V21.4618"
+                                                      stroke="#252525" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                                <path d="M18.2483 4.06302L22.4747 8.41268M24.4259 6.36109C24.9807 5.79005 25.2924 5.01557 25.2924 4.208C25.2924 3.40044 24.9807 2.62595 24.4259 2.05492C23.871 1.48389 23.1185 1.16309 22.3338 1.16309C21.5491 1.16309 20.7966 1.48389 20.2417 2.05492L8.38672 14.2122V18.5619H12.6131L24.4259 6.36109Z"
+                                                      stroke="#252525" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-table">
+            <div class="tableWrapper">
+                <div class="table-options">
+                    <form class="table-filter-form" action="{% url 'manage-careers' %}">
+                        <input type="date" value="{{ request.GET.start_date }}" class="form-control mob-50"
+                               name="start_date" id="sDate" placeholder="Start Date">
+                        <input type="date" value="{{ request.GET.end_date }}" class="form-control mob-50"
+                               name="end_date" id="eDate" placeholder="End Date">
+                        <div class="table-search mob-50">
+                            <input type="search" value="{{ request.GET.search }}" placeholder="Search"
+                                   aria-label="Search" name="search">
+                            <button class="br-btn" type="button">
+                                <svg width="20" height="20" viewBox="0 0 28 28" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                          d="M12.4545 2.80879e-08C10.4683 0.00016923 8.51099 0.475291 6.74581 1.38573C4.98064 2.29616 3.45878 3.61551 2.30722 5.23369C1.15566 6.85188 0.407789 8.72198 0.125999 10.688C-0.155791 12.654 0.0366724 14.6588 0.687333 16.5353C1.33799 18.4118 2.42798 20.1055 3.86636 21.475C5.30474 22.8446 7.0498 23.8504 8.95595 24.4084C10.8621 24.9664 12.8741 25.0605 14.824 24.6829C16.7739 24.3052 18.6052 23.4667 20.1652 22.2374L25.5166 27.5887C25.793 27.8556 26.1632 28.0033 26.5474 27.9999C26.9316 27.9966 27.2991 27.8425 27.5708 27.5708C27.8425 27.2991 27.9966 26.9316 27.9999 26.5474C28.0033 26.1632 27.8556 25.7931 27.5887 25.5167L22.2372 20.1655C23.6849 18.3289 24.5864 16.1218 24.8383 13.7969C25.0903 11.4719 24.6826 9.12299 23.6618 7.01893C22.6411 4.91486 21.0486 3.14066 19.0666 1.89937C17.0846 0.658076 14.7931 -0.000156997 12.4545 2.80879e-08ZM2.92965 12.4551C2.92965 9.92901 3.93316 7.50643 5.71941 5.72025C7.50565 3.93407 9.92833 2.9306 12.4545 2.9306C14.9806 2.9306 17.4033 3.93407 19.1895 5.72025C20.9758 7.50643 21.9793 9.92901 21.9793 12.4551C21.9793 14.9811 20.9758 17.4037 19.1895 19.1899C17.4033 20.976 14.9806 21.9795 12.4545 21.9795C9.92833 21.9795 7.50565 20.976 5.71941 19.1899C3.93316 17.4037 2.92965 14.9811 2.92965 12.4551Z"
+                                          fill="#0F0F0F"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <button type="submit" class="br-btn br-btn-gradient-right mob-100">Apply</button>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <div class="table-label">
+                        <span>Applications</span>
+                    </div>
+                    <div class="data-table-overflow">
+                        <table class="table data-table">
+                            <thead class="data-table-head">
+                            <tr>
+                                <th scope="col">S.No.</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email Address</th>
+                                <th scope="col">Contact Number</th>
+                                <th scope="col">Position Applied for</th>
+                                <th scope="col">Sent On</th>
+                                <th scope="col">View All Details</th>
+                                <th scope="col">Delete</th>
+                            </tr>
+                            </thead>
+                            <tbody class="data-table-body">
+                            {% for job_application in current_page.object_list %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ job_application.name }}</td>
+                                    <td>{{ job_application.email }}</td>
+                                    <td>{{ job_application.contact_number }}</td>
+                                    <td>{{ job_application.opening.title }}</td>
+                                    <td>{{ job_application.added_on | date }}</td>
+                                    <td>
+                                        <button class="item-view" data-bs-toggle="modal"
+                                                data-bs-target="#viewEvent{{ job_application.id }}">
+                                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M2.99154 15.4211C2.89084 15.1498 2.89084 14.8513 2.99154 14.5801C3.97235 12.2019 5.63721 10.1685 7.77506 8.73764C9.91291 7.30681 12.4275 6.54297 15 6.54297C17.5724 6.54297 20.087 7.30681 22.2249 8.73764C24.3627 10.1685 26.0276 12.2019 27.0084 14.5801C27.1091 14.8513 27.1091 15.1498 27.0084 15.4211C26.0276 17.7992 24.3627 19.8326 22.2249 21.2635C20.087 22.6943 17.5724 23.4581 15 23.4581C12.4275 23.4581 9.91291 22.6943 7.77506 21.2635C5.63721 19.8326 3.97235 17.7992 2.99154 15.4211Z"
+                                                      stroke="black" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                                <path d="M15 18.625C17.002 18.625 18.625 17.002 18.625 15C18.625 12.998 17.002 11.375 15 11.375C12.998 11.375 11.375 12.998 11.375 15C11.375 17.002 12.998 18.625 15 18.625Z"
+                                                      stroke="black" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="table-btn item-delete" data-bs-toggle="modal"
+                                                data-bs-target="#deleteEvent{{ job_application.id }}">
+                                            <svg width="24" height="27" viewBox="0 0 24 27" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M23.531 5.04489C23.3537 4.73806 23.0256 4.54802 22.671 4.54802L17.7052 4.54908V3.55639C17.7052 2.76649 17.391 2.00842 16.8325 1.44995C16.2741 0.890426 15.5171 0.576172 14.7261 0.576172H8.76772C7.97782 0.576172 7.21975 0.890426 6.66128 1.44889C6.10282 2.00736 5.78856 2.76543 5.78856 3.55533V4.54802L1.28595 4.54908C0.93133 4.54908 0.603269 4.73807 0.425948 5.04596C0.248642 5.35279 0.248642 5.73181 0.425948 6.03865C0.603253 6.34548 0.93133 6.53552 1.28595 6.53552H1.81574V21.4325C1.8168 22.7491 2.34129 24.0114 3.27241 24.9415C4.20354 25.8726 5.46485 26.396 6.78133 26.3981H16.7126C18.0291 26.3971 19.2915 25.8726 20.2215 24.9415C21.1526 24.0103 21.6761 22.749 21.6782 21.4325V6.53552H22.6709C23.0255 6.53552 23.3536 6.34654 23.5309 6.03865C23.7082 5.73075 23.7083 5.35279 23.531 5.04489ZM7.77511 3.5553C7.77511 3.292 7.88022 3.03932 8.06602 2.85352C8.25182 2.66772 8.50451 2.56261 8.7678 2.56261H14.7262C14.9895 2.56261 15.2422 2.66772 15.428 2.85352C15.6138 3.03931 15.7189 3.29201 15.7189 3.5553V4.54799L7.775 4.54905L7.77511 3.5553ZM19.6919 21.4315C19.6919 22.2214 19.3776 22.9795 18.8191 23.5379C18.2607 24.0964 17.5026 24.4107 16.7127 24.4107H6.78144C5.99154 24.4107 5.23347 24.0964 4.675 23.5379C4.11654 22.9795 3.80229 22.2214 3.80229 21.4315V6.53449H19.6919L19.6919 21.4315Z"
+                                                      fill="#252525"/>
+                                                <path d="M8.27316 20.3052C8.57999 20.4825 8.95902 20.4825 9.26585 20.3052C9.57268 20.1279 9.76272 19.7998 9.76272 19.4452V11.5005C9.76272 11.2372 9.65761 10.9845 9.47182 10.7987C9.28602 10.6129 9.03332 10.5078 8.77003 10.5078C8.50674 10.5078 8.25405 10.6129 8.06825 10.7987C7.88245 10.9845 7.77734 11.2372 7.77734 11.5005V19.4452C7.77734 19.8009 7.96633 20.1279 8.27316 20.3052Z"
+                                                      fill="#252525"/>
+                                                <path d="M14.2302 20.3052C14.537 20.4825 14.9161 20.4825 15.2229 20.3052C15.5297 20.1279 15.7198 19.7998 15.7198 19.4452V11.5005C15.7198 11.2372 15.6146 10.9845 15.4289 10.7987C15.2431 10.6129 14.9904 10.5078 14.7271 10.5078C14.4638 10.5078 14.2111 10.6129 14.0253 10.7987C13.8395 10.9845 13.7344 11.2372 13.7344 11.5005V19.4452C13.7333 19.8009 13.9223 20.1279 14.2302 20.3052Z"
+                                                      fill="#252525"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-foot">
+                        <div class="pagination">
+                            {% if current_page.has_previous %}
+                                <form action="{% url 'manage-careers' %}" method="get">
+                                    <input value="{{ request.GET.start_date }}" type="hidden" name="start_date">
+                                    <input value="{{ request.GET.end_date }}" type="hidden" name="end_date">
+                                    <input value="{{ request.GET.search }}" type="hidden" name="search">
+                                    <input type="hidden" name="page" value="{{ current_page.previous_page_number }}">
+                                    <button class="pagination-btn">Previous</button>
+                                </form>
+                            {% endif %}
+                            {% for page in pages %}
+                                <form action="{% url 'manage-careers' %}" method="get">
+                                    <input value="{{ request.GET.start_date }}" type="hidden" name="start_date">
+                                    <input value="{{ request.GET.end_date }}" type="hidden" name="end_date">
+                                    <input value="{{ request.GET.search }}" type="hidden" name="search">
+                                    <input type="hidden" name="page" value="{{ page }}">
+                                    <button class="pagination-btn
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                            {% with page|stringformat:"s" as page_str %}{% if request.GET.page == page_str %}page-active {% endif %}{% endwith %}">{{ page }}</button>
+                                </form>
+                            {% endfor %}
+                            {% if current_page.has_next %}
+                                <form action="{% url 'manage-careers' %}" method="get">
+                                    <input value="{{ request.GET.start_date }}" type="hidden" name="start_date">
+                                    <input value="{{ request.GET.end_date }}" type="hidden" name="end_date">
+                                    <input value="{{ request.GET.search }}" type="hidden" name="search">
+                                    <input type="hidden" name="page" value="{{ current_page.next_page_number }}">
+                                    <button class="pagination-btn">Next</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block page_modals %}
+    <!-- View Openings Modal -->
+    {% for current_opening in current_openings %}
+        <div class="modal fade" id="viewOpenings{{ current_opening.id }}" tabindex="-1"
+             aria-labelledby="viewOpeningsLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content">
+                    <div class="custom-modal-header modal-header">
+                        <div class="page-body-top">
+                            <div class="page-name">
+                                <div class="page-name-ico modal-ico fill-primary">
+                                    <svg width="37" height="34" viewBox="0 0 37 34" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M18.3704 18.7363H18.3867" stroke="white" stroke-width="3"
+                                              stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M24.9186 8.91534V5.64126C24.9186 4.77292 24.5736 3.94015 23.9596 3.32614C23.3456 2.71213 22.5128 2.36719 21.6445 2.36719H15.0963C14.228 2.36719 13.3952 2.71213 12.7812 3.32614C12.1672 3.94015 11.8223 4.77292 11.8223 5.64126V8.91534"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M34.7407 20.375C29.8833 23.5819 24.1909 25.2915 18.3704 25.2915C12.5498 25.2915 6.85743 23.5819 2 20.375"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M31.4667 8.91406H5.27407C3.46585 8.91406 2 10.3799 2 12.1881V28.5585C2 30.3667 3.46585 31.8326 5.27407 31.8326H31.4667C33.2749 31.8326 34.7407 30.3667 34.7407 28.5585V12.1881C34.7407 10.3799 33.2749 8.91406 31.4667 8.91406Z"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="custom-modal-title">View Job Opening</span>
+                            </div>
+                            <button type="button" class="page-name-ico modal-ico fill-secondary" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                <svg width="31" height="31" viewBox="0 0 31 31" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15.5 29.25C23.0939 29.25 29.25 23.0939 29.25 15.5C29.25 7.90608 23.0939 1.75 15.5 1.75C7.90608 1.75 1.75 7.90608 1.75 15.5C1.75 23.0939 7.90608 29.25 15.5 29.25Z"
+                                          stroke="white" stroke-width="3" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M19.625 11.375L11.375 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.375 11.375L19.625 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="custom-modal-body modal-body">
+                        <div class="information-container">
+                            <div class="information-form">
+                                <div class="information-textarea information-view">
+                                    <span>Title</span>
+                                    <div>
+                                        <p>{{ current_opening.title }}</p>
+                                    </div>
+                                </div>
+                                <div class="information-textarea information-view">
+                                    <span>Description</span>
+                                    <div class="product-description">
+                                        {{ current_opening.job_description | safe }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+
+    <!-- Edit Openings Modal -->
+    {% for form in forms %}
+        <div class="modal fade" id="editOpenings{{ form.instance.id }}" tabindex="-1"
+             aria-labelledby="editOpeningsLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="custom-modal-header modal-header">
+                        <div class="page-body-top">
+                            <div class="page-name">
+                                <div class="page-name-ico modal-ico fill-primary">
+                                    <svg width="37" height="34" viewBox="0 0 37 34" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M18.3704 18.7363H18.3867" stroke="white" stroke-width="3"
+                                              stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M24.9186 8.91534V5.64126C24.9186 4.77292 24.5736 3.94015 23.9596 3.32614C23.3456 2.71213 22.5128 2.36719 21.6445 2.36719H15.0963C14.228 2.36719 13.3952 2.71213 12.7812 3.32614C12.1672 3.94015 11.8223 4.77292 11.8223 5.64126V8.91534"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M34.7407 20.375C29.8833 23.5819 24.1909 25.2915 18.3704 25.2915C12.5498 25.2915 6.85743 23.5819 2 20.375"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M31.4667 8.91406H5.27407C3.46585 8.91406 2 10.3799 2 12.1881V28.5585C2 30.3667 3.46585 31.8326 5.27407 31.8326H31.4667C33.2749 31.8326 34.7407 30.3667 34.7407 28.5585V12.1881C34.7407 10.3799 33.2749 8.91406 31.4667 8.91406Z"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="custom-modal-title">Edit Job Opening</span>
+                            </div>
+                            <button type="button" class="page-name-ico modal-ico fill-secondary" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                <svg width="31" height="31" viewBox="0 0 31 31" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15.5 29.25C23.0939 29.25 29.25 23.0939 29.25 15.5C29.25 7.90608 23.0939 1.75 15.5 1.75C7.90608 1.75 1.75 7.90608 1.75 15.5C1.75 23.0939 7.90608 29.25 15.5 29.25Z"
+                                          stroke="white" stroke-width="3" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M19.625 11.375L11.375 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.375 11.375L19.625 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="custom-modal-body modal-body">
+                        <form class="information-form" action="{% url 'update-co' %}" method="post">
+                            {% csrf_token %}
+                            {{ form.id_for_ref }}
+                            <div class="information-textarea career-information">
+                                {{ form.hide }}
+                                <label for="{{ form.hide.id_for_label }}">Hide this job opening from the website</label>
+                            </div>
+                            <div class="information">
+                                <label for="opeingTitle">Title</label>
+                                {{ form.title }}
+                            </div>
+                            <div class="information-textarea">
+                                <label for="{{ form.job_description.id_for_label }}">Description</label>
+                                {{ form.job_description }}
+                            </div>
+                            <div class="submit-delete">
+                                <button type="submit" class="br-btn br-btn-gradient-right">Update</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+
+    {% for job_application in current_page.object_list %}
+        <div class="modal fade" id="viewEvent{{ job_application.id }}" tabindex="-1" aria-labelledby="viewEventLabel"
+             aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content">
+                    <div class="custom-modal-header modal-header">
+                        <div class="page-body-top">
+                            <div class="page-name">
+                                <div class="page-name-ico modal-ico fill-primary">
+                                    <svg width="33" height="40" viewBox="0 0 33 40" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M30.9452 23.3489L27.1462 19.5499C26.4699 18.887 25.5606 18.5156 24.6135 18.5156C23.6665 18.5156 22.7572 18.887 22.0809 19.5499L12.312 29.3187"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M2 33.8439V6.70816C2 5.50869 2.47649 4.35835 3.32464 3.51019C4.1728 2.66204 5.32314 2.18555 6.52262 2.18555H29.1357C29.6155 2.18555 30.0756 2.37614 30.4149 2.7154C30.7541 3.05467 30.9447 3.5148 30.9447 3.99459V36.5574C30.9447 37.0372 30.7541 37.4974 30.4149 37.8366C30.0756 38.1759 29.6155 38.3665 29.1357 38.3665H6.52262C5.32314 38.3665 4.1728 37.89 3.32464 37.0418C2.47649 36.1937 2 35.0433 2 33.8439ZM2 33.8439C2 32.6444 2.47649 31.494 3.32464 30.6459C4.1728 29.7977 5.32314 29.3212 6.52262 29.3212H30.9447"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M12.8544 16.6581C14.8526 16.6581 16.4725 15.0382 16.4725 13.04C16.4725 11.0418 14.8526 9.42188 12.8544 9.42188C10.8562 9.42188 9.23633 11.0418 9.23633 13.04C9.23633 15.0382 10.8562 16.6581 12.8544 16.6581Z"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                {#                                <span class="custom-modal-title">TZI Global Home Textiles Expo 2024</span>#}
+                            </div>
+                            <button type="button" class="page-name-ico modal-ico fill-secondary" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                <svg width="31" height="31" viewBox="0 0 31 31" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15.5 29.25C23.0939 29.25 29.25 23.0939 29.25 15.5C29.25 7.90608 23.0939 1.75 15.5 1.75C7.90608 1.75 1.75 7.90608 1.75 15.5C1.75 23.0939 7.90608 29.25 15.5 29.25Z"
+                                          stroke="white" stroke-width="3" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M19.625 11.375L11.375 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.375 11.375L19.625 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="custom-modal-body modal-body">
+                        <div class="information-container">
+                            <div class="information-form">
+                                <div class="information-textarea information-view">
+                                    <span>Name</span>
+                                    <div>
+                                        <p>{{ job_application.name }}</p>
+                                    </div>
+                                </div>
+                                <div class="information-textarea information-view">
+                                    <span>Email Address</span>
+                                    <div>
+                                        <p>{{ job_application.email }}</p>
+                                    </div>
+                                </div>
+                                <div class="information information-view">
+                                    <span>Contact Number</span>
+                                    <div>
+                                        <p>{{ job_application.contact_number }}</p>
+                                    </div>
+                                </div>
+                                <div class="information information-view">
+                                    <span>LinkedIn Profile</span>
+                                    <div>
+                                        <p>{{ job_application.linkedin_url }}</p>
+                                    </div>
+                                </div>
+                                <div class="information information-view">
+                                    <span>Website/Portfolio link</span>
+                                    <div>
+                                        <p>{{ job_application.website }}</p>
+                                    </div>
+                                </div>
+                                <div class="information information-view">
+                                    <span>Position</span>
+                                    <div>
+                                        <p>{{ job_application.opening.title }}</p>
+                                    </div>
+                                </div>
+                                <div class="information information-view">
+                                    <span>Other Social Media links</span>
+                                    <div>
+                                        <p>{{ job_application.other_social_media }}</p>
+                                    </div>
+                                </div>
+                                <div class="information information-view">
+                                    <span>Upload Resume/CV</span>
+                                    <div>
+                                        <p>
+                                            <a href="{% url 'resume' id=job_application.id %}">{{ job_application.resume }}</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+
+    {% for job_application in current_page.object_list %}
+        <div class="modal fade" id="deleteEvent{{ job_application.id }}" tabindex="-1" aria-labelledby="deleteEventLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="custom-modal-header modal-header">
+                        <div class="page-body-top">
+                            <div class="page-name">
+                                <div class="page-name-ico modal-ico fill-primary fill-delete">
+                                    <svg width="24" height="27" viewBox="0 0 24 27" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M23.531 5.04489C23.3537 4.73806 23.0256 4.54802 22.671 4.54802L17.7052 4.54908V3.55639C17.7052 2.76649 17.391 2.00842 16.8325 1.44995C16.2741 0.890426 15.5171 0.576172 14.7261 0.576172H8.76772C7.97782 0.576172 7.21975 0.890426 6.66128 1.44889C6.10282 2.00736 5.78856 2.76543 5.78856 3.55533V4.54802L1.28595 4.54908C0.93133 4.54908 0.603269 4.73807 0.425948 5.04596C0.248642 5.35279 0.248642 5.73181 0.425948 6.03865C0.603253 6.34548 0.93133 6.53552 1.28595 6.53552H1.81574V21.4325C1.8168 22.7491 2.34129 24.0114 3.27241 24.9415C4.20354 25.8726 5.46485 26.396 6.78133 26.3981H16.7126C18.0291 26.3971 19.2915 25.8726 20.2215 24.9415C21.1526 24.0103 21.6761 22.749 21.6782 21.4325V6.53552H22.6709C23.0255 6.53552 23.3536 6.34654 23.5309 6.03865C23.7082 5.73075 23.7083 5.35279 23.531 5.04489ZM7.77511 3.5553C7.77511 3.292 7.88022 3.03932 8.06602 2.85352C8.25182 2.66772 8.50451 2.56261 8.7678 2.56261H14.7262C14.9895 2.56261 15.2422 2.66772 15.428 2.85352C15.6138 3.03931 15.7189 3.29201 15.7189 3.5553V4.54799L7.775 4.54905L7.77511 3.5553ZM19.6919 21.4315C19.6919 22.2214 19.3776 22.9795 18.8191 23.5379C18.2607 24.0964 17.5026 24.4107 16.7127 24.4107H6.78144C5.99154 24.4107 5.23347 24.0964 4.675 23.5379C4.11654 22.9795 3.80229 22.2214 3.80229 21.4315V6.53449H19.6919L19.6919 21.4315Z"
+                                              fill="#252525"/>
+                                        <path d="M8.27316 20.3052C8.57999 20.4825 8.95902 20.4825 9.26585 20.3052C9.57268 20.1279 9.76272 19.7998 9.76272 19.4452V11.5005C9.76272 11.2372 9.65761 10.9845 9.47182 10.7987C9.28602 10.6129 9.03332 10.5078 8.77003 10.5078C8.50674 10.5078 8.25405 10.6129 8.06825 10.7987C7.88245 10.9845 7.77734 11.2372 7.77734 11.5005V19.4452C7.77734 19.8009 7.96633 20.1279 8.27316 20.3052Z"
+                                              fill="#252525"/>
+                                        <path d="M14.2302 20.3052C14.537 20.4825 14.9161 20.4825 15.2229 20.3052C15.5297 20.1279 15.7198 19.7998 15.7198 19.4452V11.5005C15.7198 11.2372 15.6146 10.9845 15.4289 10.7987C15.2431 10.6129 14.9904 10.5078 14.7271 10.5078C14.4638 10.5078 14.2111 10.6129 14.0253 10.7987C13.8395 10.9845 13.7344 11.2372 13.7344 11.5005V19.4452C13.7333 19.8009 13.9223 20.1279 14.2302 20.3052Z"
+                                              fill="#252525"/>
+                                    </svg>
+                                </div>
+                                <span class="custom-modal-title">Permanently Delete?</span>
+                            </div>
+                            <button type="button" class="page-name-ico modal-ico fill-secondary" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                <svg width="31" height="31" viewBox="0 0 31 31" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15.5 29.25C23.0939 29.25 29.25 23.0939 29.25 15.5C29.25 7.90608 23.0939 1.75 15.5 1.75C7.90608 1.75 1.75 7.90608 1.75 15.5C1.75 23.0939 7.90608 29.25 15.5 29.25Z"
+                                          stroke="white" stroke-width="3" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M19.625 11.375L11.375 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.375 11.375L19.625 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="custom-modal-body modal-body">
+                        <div class="information-container">
+                            <div class="information-form">
+                                <div class="information-delete">
+                                    <span>Are you sure you want to delete <b>{{ job_application.name }}</b> ? This action is not reversable and any information once deleted cannot be retrieved back. All information related to this item will also be deleted.</span>
+                                </div>
+                                <div class="submit-delete">
+                                    <a href="{% url 'delete-application' id=job_application.id %}" class="br-btn br-btn-gradient-left">Delete</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+
+
+{% endblock %}

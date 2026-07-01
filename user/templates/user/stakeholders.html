@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <section class="page-container supporting-page-container custom-container">
+        {% include 'navbar.html' %}
+        <div class="supporting-wrapper gsap-top-animation">
+            <h1 class="text-bg">{{ page_header.title }}</h1>
+            <p>{{ page_header.page_content }}</p>
+            <div class="stackholder-container">
+                {% for stakeholder in stakeholders %}
+                    <div class="stackholder">
+                        <div class="stackholder-img">
+                            <img loading="lazy" src="{{ stakeholder.image.url }}" alt="">
+                        </div>
+                        <div class="stackholder-content">
+                            <h2>{{ stakeholder.title }}</h2>
+                            {{ stakeholder.stakeholder_content | safe }}
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+{% endblock %}

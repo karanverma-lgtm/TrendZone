@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <section class="page-container supporting-page-container custom-container">
+        {% include 'navbar.html' %}
+        <div class="supporting-wrapper gsap-top-animation">
+            <h1 class="text-bg">Careers at Trendzone India</h1>
+            <h2>Join Our Team</h2>
+            <p>At Trendzone India, we are proud to have a dynamic and diverse team of over 35 highly skilled and
+                dedicated professionals. Our workforce includes 15 talented B.Tech. professionals, with 10 engineers
+                from the esteemed Technological Institute of Textile & Sciences (TIT&S), Bhiwani. Our well-designed and
+                balanced team structure comprises 2 Managing Directors, 5 Department Heads, and a dedicated group of
+                Sales Coordinators, Production Coordinators, Quality Controllers, and Support Officials.</p>
+            <p>Our high retention rate is a testament to our supportive and growth-oriented work culture, with 70% of
+                our team members having started and flourished in their careers at Trendzone. We also embrace diversity,
+                with an impressive male-to-female ratio of 40% to 60%, promoting an inclusive and collaborative
+                environment.</p>
+            <p>Join us, and be part of a forward-thinking company where your expertise and passion can make a real
+                impact.</p>
+        </div>
+        <div class="career-card-container gsap-top-animation">
+            <div class="careers-heading">
+                <h2>Current Job Openings</h2>
+            </div>
+            <div class="career-cards-wrapper">
+                {% for current_opening in current_openings %}
+                    {% if not current_opening.hide %}
+                        <div class="career-card">
+                            <p class="career-card-title">{{ current_opening.title }}</p>
+                            {{ current_opening.job_description | safe }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+        </div>
+        <div class="career-from-container gsap-top-animation">
+            <div class="careers-heading">
+                <h2>Submit Your Application</h2>
+                <p>Applying to Trendzone India is simple and straightforward. We want to learn about you, your work, and
+                    how you can contribute to our growing success.</p>
+            </div>
+            <div class="careers-form-wrapper">
+                <form action="{% url 'careers' %}" class="careers-from" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+                    <div class="careers-from-infromation">
+                        {{ form.name.errors }}
+                        <label for="careersName">Name</label>
+                        {{ form.name }}
+                    </div>
+                    <div class="careers-from-infromation">
+                        {{ form.email.errors }}
+                        <label for="careersEmail">Email Address</label>
+                        {{ form.email }}
+                    </div>
+                    <div class="careers-from-infromation">
+                        {{ form.contact_number.errors }}
+                        <label for="careersNumber">Contact Number</label>
+                        {{ form.contact_number }}
+                    </div>
+                    <div class="careers-from-infromation">
+                        {{ form.linkedin_url.errors }}
+                        <label for="careersLinkedin">LinkedIn Profile link</label>
+                        {{ form.linkedin_url }}
+                    </div>
+                    <div class="careers-from-infromation">
+                        {{ form.website.errors }}
+                        <label for="careerWebsite">Website/Portfolio link</label>
+                        {{ form.website }}
+                    </div>
+                    <div class="careers-from-infromation">
+                        {{ form.opening.errors }}
+                        <label for="careerPosition">Position</label>
+                        {{ form.opening }}
+                    </div>
+                    <div class="careers-from-infromation">
+                        {{ form.other_social_media.errors }}
+                        <label for="careerOtherLink">Other Social Media links</label>
+                        {{ form.other_social_media }}
+                    </div>
+                    <div class="careers-from-infromation">
+                        {{ form.resume.errors }}
+                        <span>Upload Resume/CV</span>
+                        <label class="file-upload-container" for="{{ form.resume.id_for_label }}">
+                            <div class="applicant_resume-upload">
+                                <p>Upload</p>
+                            </div>
+                            <span class="file_name_class"></span>
+                        </label>
+                        {{ form.resume }}
+                    </div>
+                    <div class="careers-from-submit">
+                        <button type="submit" class="tzi-btn gradient-btn">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}

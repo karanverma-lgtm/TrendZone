@@ -1,0 +1,5 @@
+$ python manage.py createsuperuser
+Email: test@test.com
+Phone: 7894561230
+Password: test@123
+Superuser created successfully.

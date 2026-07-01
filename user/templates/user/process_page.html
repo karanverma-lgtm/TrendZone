@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <section class="about-container-section page-container custom-container">
+        {% include 'navbar.html' %}
+        <div class="about-page-heading csr-page-heading gsap-top-animation">
+            <h1 class="text-bg">{{ process_page_header.title }}</h1>
+            <h2>{{ process_page_header.short_description }}</h2>
+            <p> {{ process_page_header.page_content }}</p>
+        </div>
+        <div class="process-wrapper supporting-wrapper gsap-top-animation summer-container">
+            {% for process in processes %}
+                <div class="process-container">
+                    <div id="processDiscover" class="process-content">
+                        <h2 class="text-bg">Step {{ process.step_number }} : {{ process.step_title }}</h2>
+                        {{ process.page_content | safe }}
+                    </div>
+                    <div class="process-testimonial">
+                        <h3>{{ process.testimonial_heading }}</h3>
+                        <p>{{ process.testimonial }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+            {#            TODO: Remove the commented code once page is complete #}
+            {#            <div id="processDevelop" class="process-container">#}
+            {#                <div class="process-content">#}
+            {#                    <h2 class="text-bg">Step 2 : Develop</h2>#}
+            {#                    <h3>Crafting Solutions That Bring Your Vision to Life</h3>#}
+            {#                    <p>Once we understand your needs, our team gets to work. We manage everything from strategic#}
+            {#                        sourcing and product development to quality assurance. Whether you’re looking for innovative#}
+            {#                        designs or timeless classics, we collaborate with top-tier suppliers and skilled artisans to#}
+            {#                        develop products that meet your exact specifications. Our goal is to offer efficient,#}
+            {#                        high-quality solutions that set your brand apart.</p>#}
+            {#                    <p>Key Elements of This Step:</p>#}
+            {#                    <ul>#}
+            {#                        <li>Strategic Sourcing: Identify and partner with reliable suppliers to ensure quality and#}
+            {#                            cost-efficiency.#}
+            {#                        </li>#}
+            {#                        <li>Custom Product Development: From design to prototyping, we create products that align with#}
+            {#                            your brand’s identity.#}
+            {#                        </li>#}
+            {#                        <li>Rigorous Quality Checks: Implement multiple quality control stages to ensure products meet#}
+            {#                            your standards.#}
+            {#                        </li>#}
+            {#                    </ul>#}
+            {#                </div>#}
+            {#                <div class="process-testimonial" style="--process-card-bg:#F28C38;">#}
+            {#                    <h3>Turning Ideas into Market-Ready Products</h3>#}
+            {#                    <p>A Design Director from a European home décor brand mentions: ‘The development stage with TZI is#}
+            {#                        where our concepts truly come to life. We often come to the table with rough ideas and high#}
+            {#                        expectations, and the TZI team works tirelessly to refine and elevate those ideas into#}
+            {#                        market-ready products. Their collaborative spirit and openness to feedback have made our design#}
+            {#                        process more effective and creative. They’re experts at sourcing materials, experimenting with#}
+            {#                        innovative techniques, and finding sustainable solutions, all while staying true to our design#}
+            {#                        ethos. Each prototype is thoughtfully crafted, and TZI’s dedication ensures that our final#}
+            {#                        products are not only beautifully designed but also manufacturable at scale. We’ve seen our#}
+            {#                        visions realized more perfectly than we imagined, thanks to their developmental expertise.’</p>#}
+            {#                </div>#}
+            {#            </div>#}
+            {#            <div id="processAssure" class="process-container">#}
+            {#                <div class="process-content">#}
+            {#                    <h2 class="text-bg">Step 3 : Assure</h2>#}
+            {#                    <h3>Quality Control That You Can Rely On</h3>#}
+            {#                    <p>We understand that quality is non-negotiable. That’s why we implement rigorous quality assurance#}
+            {#                        protocols at every stage of production. Our team conducts thorough inspections to ensure that#}
+            {#                        all products meet your exact specifications and are free from defects. With TZI, you can be#}
+            {#                        confident that you’re receiving products of the highest standard, every time.</p>#}
+            {#                    <p>Key Elements of This Step:</p>#}
+            {#                    <ul>#}
+            {#                        <li>Detailed Inspections: Check products at each stage of production to maintain consistency and#}
+            {#                            quality.#}
+            {#                        </li>#}
+            {#                        <li>Compliance & Standards: Ensure all products meet industry standards and regulatory#}
+            {#                            requirements.#}
+            {#                        </li>#}
+            {#                        <li>Problem Resolution: Address any issues immediately to prevent disruptions to your supply#}
+            {#                            chain.#}
+            {#                        </li>#}
+            {#                    </ul>#}
+            {#                </div>#}
+            {#                <div class="process-testimonial" style="--process-card-bg:#7A097D;">#}
+            {#                    <h3>Unwavering Commitment to Quality</h3>#}
+            {#                    <p>A Quality Control Manager from a luxury hotel chain states: ‘Quality assurance is crucial in our#}
+            {#                        industry, and TZI’s rigorous processes have never let us down. Their team conducts multiple#}
+            {#                        layers of inspection, from raw materials to the finished product, ensuring that every piece#}
+            {#                        meets or exceeds our stringent standards. It’s their meticulous attention to detail that allows#}
+            {#                        us to maintain our reputation for luxury and excellence. TZI provides us with comprehensive#}
+            {#                        reports and regular updates, making us feel confident that our brand’s quality is in safe hands.#}
+            {#                        Their commitment to assurance has not only built our trust but has also saved us from costly#}
+            {#                        errors and reworks, making them an indispensable partner in our supply chain.’</p>#}
+            {#                </div>#}
+            {#            </div>#}
+            {#            <div id="processDeliver" class="process-container">#}
+            {#                <div class="process-content">#}
+            {#                    <h2 class="text-bg">Step 4 : Deliver</h2>#}
+            {#                    <h3>Reliable Delivery, Wherever You Are</h3>#}
+            {#                    <p>Timely delivery is crucial, and we take it seriously. Our logistics network ensures that your#}
+            {#                        orders arrive on schedule, whether they’re headed across the country or around the world. We#}
+            {#                        coordinate with trusted shipping partners to handle all aspects of transport, customs, and#}
+            {#                        last-mile delivery. Throughout the shipping process, you’ll receive regular updates, so you’re#}
+            {#                        always informed about the status of your order.</p>#}
+            {#                    <p>Key Elements of This Step:</p>#}
+            {#                    <ul>#}
+            {#                        <li>Efficient Logistics Management: Coordinate with reliable carriers and manage all aspects of#}
+            {#                            shipping.#}
+            {#                        </li>#}
+            {#                        <li>Global Reach: Deliver products to clients worldwide with seamless cross-border solutions.#}
+            {#                        </li>#}
+            {#                        <li>Real-Time Updates: Track your shipment and receive notifications on the progress of your#}
+            {#                            order.#}
+            {#                        </li>#}
+            {#                    </ul>#}
+            {#                </div>#}
+            {#                <div class="process-testimonial" style="--process-card-bg:#1F5565;">#}
+            {#                    <h3>Reliable and Efficient Supply Chain Management</h3>#}
+            {#                    <p>A Supply Chain Executive from a leading e-commerce platform comments: ‘When it comes to delivery,#}
+            {#                        TZI is remarkably dependable. Logistics can be unpredictable, especially with international#}
+            {#                        shipments, but TZI has mastered the art of efficient and timely delivery. Their proactive#}
+            {#                        communication keeps us informed at every step, and they are quick to offer solutions if#}
+            {#                        challenges arise. We operate in a fast-paced environment, and having a partner like TZI, who#}
+            {#                        consistently ensures our products are delivered on time without compromising quality, has been a#}
+            {#                        game-changer for us. Their reliability has made our operations smoother and allowed us to keep#}
+            {#                        our customers happy, even under tight deadlines. It’s their dedication to excellence in delivery#}
+            {#                        that sets them apart in the industry.’</p>#}
+            {#                </div>#}
+            {#            </div>#}
+        </div>
+    </section>
+    <span class="scroll-down text-bg">Scroll Down</span>
+{% endblock %}

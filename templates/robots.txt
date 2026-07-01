@@ -1,0 +1,7 @@
+# robots.txt
+User-Agent: *
+Disallow: /administration/
+Disallow: /admin/
+Allow: /
+
+Sitemap: https://trendzoneindia.com/sitemap.xml

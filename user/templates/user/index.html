@@ -1,0 +1,424 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <section class="preloader">
+        <div class="loader-fg">
+            <div class="title">
+                <span>S</span>
+                <span>haring</span>
+            </div>
+            <div class="title">
+                <span>E</span>
+                <span>xpertise</span>
+            </div>
+            <div class="title">
+                <span>E</span>
+                <span>scalating</span>
+            </div>
+            <div class="title">
+                <span>S</span>
+                <span>uccess</span>
+            </div>
+        </div>
+        <div class="count" aria-hidden="true"><p>0</p></div>
+        <!-- <div class="loader-bg"></div> -->
+    </section>
+    <section class="landing">
+        <div class="dot"></div>
+        <div class="sees-container">
+            <span>Sharing</span>
+            <span>Expertise</span>
+            <span>Escalating</span>
+            <span>Success</span>
+        </div>
+        <video autoplay loop muted class="langing-bg" src="{% static 'assets/videos/landing-bg.mp4' %}"></video>
+        <button type="button" class="tzi-btn landing-btn" onclick="morph()">
+            <span>Enter the world of TZI</span>
+        </button>
+    </section>
+    <section class="hero custom-container">
+        {% include 'navbar.html' %}
+        <div class="hero-title">
+            <h1 class="text-bg">We Source Excellence,<br>You Deliver Elegance.</h1>
+        </div>
+        <span class="scroll-down text-bg">Scroll Down</span>
+    </section>
+    <section class="hero-subtitle">
+        <div class="hero-sub-data">
+            <div class="subtitle">
+                <div class="sub-text auto-blur">
+                    <h4>15 Years of Expertise</h4>
+                    <p>For over a decade, we’ve been at the forefront of the home textiles and decor industry, mastering
+                        the art of sourcing and delivering quality products.</p>
+                </div>
+                <div class="sub-text auto-blur">
+                    <h4>Global Reach with 24 Satisfied Clients</h4>
+                    <p>We take pride in serving 24 happy customers across the globe, fostering long-term partnerships
+                        built on trust and excellence.</p>
+                </div>
+            </div>
+            <div class="subtitle">
+                <div class="sub-text auto-blur">
+                    <h4>Presence in Over 26,500 Stores Worldwide</h4>
+                    <p>Our awe-inspiring collections have found homes in more than 26,500 stores, captivating customers
+                        across continents.</p>
+                </div>
+                <div class="sub-text auto-blur">
+                    <h4>Trusted by 23+ Leading Retail Chains</h4>
+                    <p>Major retail chains trust us to deliver quality and innovation, cementing our place as a leader
+                        in the industry.</p>
+                </div>
+            </div>
+            <div class="subtitle">
+                <div class="sub-text auto-blur">
+                    <h4>A Global Footprint Across 17 Countries</h4>
+                    <p>With a presence in 17 countries across 5 continents, our expertise knows no borders.</p>
+                </div>
+                <div class="sub-text auto-blur">
+                    <h4>357 Million+ Units Sourced</h4>
+                    <p>We’ve successfully sourced over 357 million units, ensuring seamless supply chains for our
+                        clients.</p>
+                </div>
+            </div>
+            <div class="subtitle">
+                <div class="sub-text auto-blur">
+                    <h4>Serving Over 900k Hotel Rooms</h4>
+                    <p>Our high-quality textiles enhance the comfort of more than 900,000 hotel rooms around the
+                        world.</p>
+                </div>
+                <div class="sub-text auto-blur">
+                    <h4>Partnering with 17 Major Hotel Chains & Cruise Lines</h4>
+                    <p>From luxury hotels to cruise lines, our textiles elevate the guest experience in 17 major
+                        hospitality brands.</p>
+                </div>
+            </div>
+            <div class="subtitle">
+                <div class="sub-text auto-blur">
+                    <h4>$1 Billion+ in Client Revenue</h4>
+                    <p>Our products have contributed to generating over $1 billion in revenue for wholesalers,
+                        retailers, and hotel chains.</p>
+                </div>
+                <div class="sub-text auto-blur">
+                    <h4>A Team of 35+ Skilled Experts</h4>
+                    <p>Our dedicated team of over 35 skilled professionals is the backbone of our success, delivering
+                        exceptional service and innovative solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="brands">
+        <div class="slider" style="--heigth-slider:6rem; --width-slider:9.6rem; --slider-quant:12;">
+            <div class="slider-list">
+                <div class="slider-item" style="--item-position:1;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand1.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:2;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand2.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:3;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand3.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:4;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand4.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:5;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand5.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:6;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand6.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:7;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand7.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:8;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand8.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:9;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand9.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:10;"><img loading="lazy"
+                                                                          src="{% static 'assets/images/brands/brand10.png' %}"
+                                                                          alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:11;"><img loading="lazy"
+                                                                          src="{% static 'assets/images/brands/brand11.png' %}"
+                                                                          alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:12;"><img loading="lazy"
+                                                                          src="{% static 'assets/images/brands/brand12.png' %}"
+                                                                          alt="brand logos"></div>
+            </div>
+        </div>
+        <div class="slider" reverse="true" style="--heigth-slider:6rem; --width-slider:9.6rem; --slider-quant:12;">
+            <div class="slider-list">
+                <div class="slider-item" style="--item-position:1"><img loading="lazy"
+                                                                        src="{% static 'assets/images/brands/brand12.png' %}"
+                                                                        alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:2"><img loading="lazy"
+                                                                        src="{% static 'assets/images/brands/brand13.png' %}"
+                                                                        alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:3"><img loading="lazy"
+                                                                        src="{% static 'assets/images/brands/brand14.png' %}"
+                                                                        alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:4"><img loading="lazy"
+                                                                        src="{% static 'assets/images/brands/brand15.png' %}"
+                                                                        alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:5"><img loading="lazy"
+                                                                        src="{% static 'assets/images/brands/brand16.png' %}"
+                                                                        alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:6"><img loading="lazy"
+                                                                        src="{% static 'assets/images/brands/brand17.png' %}"
+                                                                        alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:7"><img loading="lazy"
+                                                                        src="{% static 'assets/images/brands/brand18.png' %}"
+                                                                        alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:8"><img loading="lazy"
+                                                                        src="{% static 'assets/images/brands/brand19.png' %}"
+                                                                        alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:9"><img loading="lazy"
+                                                                        src="{% static 'assets/images/brands/brand20.png' %}"
+                                                                        alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:10"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand21.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:11"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand22.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:12"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand23.png' %}"
+                                                                         alt="brand logos"></div>
+            </div>
+        </div>
+        <div class="slider" style="--heigth-slider:6rem; --width-slider:9.6rem; --slider-quant:12;">
+            <div class="slider-list">
+                <div class="slider-item" style="--item-position:1;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand24.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:2;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand25.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:3;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand26.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:4;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand27.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:5;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand28.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:6;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand29.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:7;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand30.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:8;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand31.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:9;"><img loading="lazy"
+                                                                         src="{% static 'assets/images/brands/brand32.png' %}"
+                                                                         alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:10;"><img loading="lazy"
+                                                                          src="{% static 'assets/images/brands/brand33.png' %}"
+                                                                          alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:11;"><img loading="lazy"
+                                                                          src="{% static 'assets/images/brands/brand34.png' %}"
+                                                                          alt="brand logos"></div>
+                <div class="slider-item" style="--item-position:12;"><img loading="lazy"
+                                                                          src="{% static 'assets/images/brands/brand35.png' %}"
+                                                                          alt="brand logos"></div>
+            </div>
+        </div>
+    </section>
+    <section class="process-section custom-container">
+        <div class="process-top">
+            <h2 class="text-bg">Why Leading Businesses Choose TZI</h2>
+            <p>Seamless, end-to-end solutions for your home textiles and décor needs. From sourcing to delivery, we
+                ensure a smooth, professional, and reliable experience.</p>
+            <a href="{% url 'our-process' %}" class="tzi-btn gradient-btn">Learn more</a>
+        </div>
+        <div class="process-body">
+            <div class="process-body-card">
+                <div class="process-card-data">
+                    <span class="process-step">Step 1</span>
+                    <a href="{% url 'our-process' %}"><h3>Discover <span><img loading="lazy"
+                                                                              src="{% static 'assets/images/process.png' %}"
+                                                                              alt="process"></span></h3></a>
+                    <p>Every successful project starts with understanding. We begin by discussing your specific
+                        requirements, design preferences, and business goals to tailor our services to your needs.</p>
+                </div>
+                <div class="process-card-image">
+                    <div class="process-img"
+                         style="background-image: url({% static 'assets/images/process/step-1.webp' %});">
+                        {#                        <img loading="lazy" src="{% static 'assets/images/process/step-4.jpg' %}" alt="step-1">#}
+                        <video loop autoplay muted src="{% static 'assets/videos/Discover-1.m4v' %}"></video>
+                    </div>
+                </div>
+            </div>
+            <div class="process-body-card">
+                <div class="process-card-data">
+                    <span class="process-step">Step 2</span>
+                    <a href="{% url 'our-process' %}"><h3>Develop <span><img loading="lazy"
+                                                                             src="{% static 'assets/images/process.png' %}"
+                                                                             alt="process"></span></h3></a>
+                    <p>Our team identifies and evaluates the best suppliers, ensuring quality, cost-effectiveness, and
+                        ethical practices. We do the research so you can focus on growing your business.</p>
+                </div>
+                <div class="process-card-image">
+                    <div class="process-img"
+                         style="background-image: url({% static 'assets/images/process/step-2.webp' %});">
+                        <video loop autoplay muted src="{% static 'assets/videos/Develop-1.m4v' %}"></video>
+                    </div>
+                </div>
+            </div>
+            <div class="process-body-card">
+                <div class="process-card-data">
+                    <span class="process-step">Step 3</span>
+                    <a href="{% url 'our-process' %}"><h3>Assure <span><img loading="lazy"
+                                                                            src="{% static 'assets/images/process.png' %}"
+                                                                            alt="process"></span></h3></a>
+                    <p>Quality is our priority. We conduct rigorous checks at every stage, ensuring that all products
+                        meet the highest standards before they leave our facility.</p>
+                </div>
+                <div class="process-card-image">
+                    <div class="process-img"
+                         style="background-image: url({% static 'assets/images/process/step-3.webp' %});">
+                        <video loop autoplay muted src="{% static 'assets/videos/Assure-1.m4v' %}"></video>
+                    </div>
+                </div>
+            </div>
+            <div class="process-body-card">
+                <div class="process-card-data">
+                    <span class="process-step">Step 4</span>
+                    <a href="{% url 'our-process' %}"><h3>Deliver <span><img loading="lazy"
+                                                                             src="{% static 'assets/images/process.png' %}"
+                                                                             alt="process"></span></h3></a>
+                    <p>With efficient logistics and clear communication, we ensure your products are delivered on time,
+                        every time, wherever you need them.</p>
+                </div>
+                <div class="process-card-image">
+                    <div class="process-img"
+                         style="background-image: url({% static 'assets/images/process/step-4.webp' %});">
+                        <video loop autoplay muted src="{% static 'assets/videos/Deliver-1.m4v' %}"></video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="services-section">
+        <div class="services-wrapper">
+            <div class="service-card" style="background-image: url({% static 'assets/images/services/1.webp' %});">
+                <div class="service-text">
+                    <h6>Strategic Sourcing</h6>
+                    <p>We find the perfect materials and suppliers to match your vision, ensuring quality and
+                        cost-efficiency.</p>
+                    <p>Our strategic sourcing connects you with trusted suppliers worldwide, offering top-quality,
+                        ethically sourced materials at competitive prices. From selection to negotiation, we handle it
+                        all, ensuring seamless procurement that meets your standards.</p>
+                </div>
+            </div>
+            <div class="service-card" style="background-image: url({% static 'assets/images/services/2.webp' %});">
+                <div class="service-text">
+                    <h6>Product Development</h6>
+                    <p>From concept to creation, we deliver customized textile solutions that align with your brand.</p>
+                    <p>Bring your ideas to life with our expert product development. We transform concepts into
+                        high-quality, custom solutions, managing everything from design to final production. Your
+                        vision, crafted with precision.</p>
+                </div>
+            </div>
+            <div class="service-card" style="background-image: url({% static 'assets/images/services/3.webp' %});">
+                <div class="service-text">
+                    <h6>Order Execution & Delivery</h6>
+                    <p>On-time, every time. Our end-to-end process ensures seamless delivery and fulfillment.</p>
+                    <p>Efficient order execution that guarantees timely, secure delivery. From production scheduling to
+                        logistics, we ensure your products arrive exactly when and where you need them, with real-time
+                        tracking every step of the way.</p>
+                </div>
+            </div>
+            <div class="service-card" style="background-image: url({% static 'assets/images/services/4.webp' %});">
+                <div class="service-text">
+                    <h6>Additional Services</h6>
+                    <p>Market research, sustainability consulting, private labeling, and more to keep you ahead of the
+                        curve.</p>
+                    <p>Expand your reach with our additional services: market insights, sustainability guidance, private
+                        labeling, and trade show support. We offer tailored solutions that give your business a
+                        competitive edge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="testimonials-section">
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <h2>What Clients Say</h2>
+            </div>
+            {% for testimonial in testimonials %}
+                <div class="testimonial-card">
+                    <img loading="lazy" src="{{ testimonial.image.url }}" alt="Testimonial-1">
+                </div>
+                <div class="testimonial-card">
+                    <h4>{{ testimonial.title }}</h4>
+                    <p>{{ testimonial.description }}</p>
+                </div>
+            {% endfor %}
+
+        </div>
+    </section>
+    <section class="blog-section custom-container">
+        <div class="blog-top">
+            <span>Blogs</span>
+            <h3>Read Up</h3>
+        </div>
+        <div class="blog-body">
+            {% for blog in blogs %}
+                <div class="blog-thumb">
+                    <img loading="lazy" src="{{ blog.image.url }}" alt="blog thumb">
+                    <a href="{% url 'blog-detail' slug=blog.slug %}" class="blog-desc">
+                        <h5>{{ blog.title }}</h5>
+                        <p>{{ blog.subtitle }}</p>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="blog-foot">
+            <a href="{% url 'blogs' %}" class="tzi-btn gradient-btn">Explore Blogs</a>
+        </div>
+    </section>
+    <section class="tzi-promise-section">
+        <h4 class="text-bg">Our Services are guided by a simple principle: deliver excellence, on time, every time.</h4>
+        <div class="slider promise-slider" style="--heigth-slider:5rem; --width-slider:25rem; --slider-quant:4;">
+            <div class="slider-list promise-slider-list">
+                <div class="slider-item promise-slider-item" style="--item-position:1;"><img loading="lazy"
+                                                                                             src="{% static 'assets/images/promise/1.webp' %}"
+                                                                                             alt="brand promise"></div>
+                <div class="slider-item promise-slider-item" style="--item-position:2;"><img loading="lazy"
+                                                                                             src="{% static 'assets/images/promise/2.webp' %}"
+                                                                                             alt="brand promise"></div>
+                <div class="slider-item promise-slider-item" style="--item-position:3;"><img loading="lazy"
+                                                                                             src="{% static 'assets/images/promise/3.webp' %}"
+                                                                                             alt="brand promise"></div>
+                <div class="slider-item promise-slider-item" style="--item-position:4;"><img loading="lazy"
+                                                                                             src="{% static 'assets/images/promise/4.webp' %}"
+                                                                                             alt="brand promise"></div>
+            </div>
+        </div>
+        <div class="slider promise-slider" reverse="true"
+             style="--heigth-slider:5rem; --width-slider:25rem; --slider-quant:4;">
+            <div class="slider-list promise-slider-list">
+                <div class="slider-item promise-slider-item" style="--item-position:1"><img loading="lazy"
+                                                                                            src="{% static 'assets/images/promise/6.webp' %}"
+                                                                                            alt="brand promise"></div>
+                <div class="slider-item promise-slider-item" style="--item-position:2"><img loading="lazy"
+                                                                                            src="{% static 'assets/images/promise/5.webp' %}"
+                                                                                            alt="brand promise"></div>
+                <div class="slider-item promise-slider-item" style="--item-position:3"><img loading="lazy"
+                                                                                            src="{% static 'assets/images/promise/4.webp' %}"
+                                                                                            alt="brand promise"></div>
+                <div class="slider-item promise-slider-item" style="--item-position:4"><img loading="lazy"
+                                                                                            src="{% static 'assets/images/promise/3.webp' %}"
+                                                                                            alt="brand promise"></div>
+            </div>
+        </div>
+        <div class="blog-foot">
+            <a href="{% url 'contact' %}" class="tzi-btn gradient-btn">Contact Us</a>
+        </div>
+    </section>
+{% endblock %}

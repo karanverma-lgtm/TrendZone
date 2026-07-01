@@ -1,0 +1,11 @@
+Django~=5.1.5
+pillow
+psycopg2-binary
+django-browser-reload
+gevent
+markdown
+sweetify
+django-cities-light
+gunicorn
+whitenoise
+dj-database-url

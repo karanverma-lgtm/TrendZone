@@ -1,0 +1,415 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% block content %}
+    <div class="page-body">
+        <div class="page-body-top">
+            <div class="page-name">
+                <div class="page-name-ico">
+                    <svg width="36" height="34" viewBox="0 0 36 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 30.4061C1.99977 28.3361 2.50159 26.297 3.46243 24.4635C4.42327 22.6301 5.81445 21.057 7.51669 19.8792C9.21892 18.7015 11.1814 17.9541 13.2359 17.7013C15.2903 17.4485 17.3755 17.6977 19.3125 18.4276"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M33.0058 23.4069C33.6432 22.7696 34.0012 21.9052 34.0012 21.0039C34.0012 20.1026 33.6432 19.2382 33.0058 18.6008C32.3685 17.9635 31.5041 17.6055 30.6028 17.6055C29.7015 17.6055 28.8371 17.9635 28.1998 18.6008L21.7842 25.0196C21.4038 25.3998 21.1254 25.8697 20.9746 26.3859L19.6355 30.9776C19.5954 31.1153 19.593 31.2612 19.6285 31.4002C19.6641 31.5391 19.7364 31.6659 19.8378 31.7673C19.9392 31.8687 20.066 31.941 20.2049 31.9765C20.3438 32.0121 20.4898 32.0097 20.6274 31.9696L25.2192 30.6305C25.7354 30.4797 26.2053 30.2013 26.5855 29.8209L33.0058 23.4069Z"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14.8003 17.6044C19.2183 17.6044 22.7997 14.0229 22.7997 9.60495C22.7997 5.18696 19.2183 1.60547 14.8003 1.60547C10.3823 1.60547 6.80078 5.18696 6.80078 9.60495C6.80078 14.0229 10.3823 17.6044 14.8003 17.6044Z"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>Operators</span>
+            </div>
+            <div class="page-option mob-100">
+                <button type="button" class="br-btn br-btn-gradient-left mob-100" data-bs-toggle="modal"
+                        data-bs-target="#addOperator">
+                    <svg width="36" height="34" viewBox="0 0 36 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 30.4061C1.99977 28.3361 2.50159 26.297 3.46243 24.4635C4.42327 22.6301 5.81445 21.057 7.51669 19.8792C9.21892 18.7015 11.1814 17.9541 13.2359 17.7013C15.2903 17.4485 17.3755 17.6977 19.3125 18.4276"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M33.0058 23.4069C33.6432 22.7696 34.0012 21.9052 34.0012 21.0039C34.0012 20.1026 33.6432 19.2382 33.0058 18.6008C32.3685 17.9635 31.5041 17.6055 30.6028 17.6055C29.7015 17.6055 28.8371 17.9635 28.1998 18.6008L21.7842 25.0196C21.4038 25.3998 21.1254 25.8697 20.9746 26.3859L19.6355 30.9776C19.5954 31.1153 19.593 31.2612 19.6285 31.4002C19.6641 31.5391 19.7364 31.6659 19.8378 31.7673C19.9392 31.8687 20.066 31.941 20.2049 31.9765C20.3438 32.0121 20.4898 32.0097 20.6274 31.9696L25.2192 30.6305C25.7354 30.4797 26.2053 30.2013 26.5855 29.8209L33.0058 23.4069Z"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14.8003 17.6044C19.2183 17.6044 22.7997 14.0229 22.7997 9.60495C22.7997 5.18696 19.2183 1.60547 14.8003 1.60547C10.3823 1.60547 6.80078 5.18696 6.80078 9.60495C6.80078 14.0229 10.3823 17.6044 14.8003 17.6044Z"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Add Operator
+                </button>
+            </div>
+        </div>
+        <div class="page-table">
+            <div class="tableWrapper">
+                <div class="table-container">
+                    <div class="table-label">
+                        <span>Operator List</span>
+                    </div>
+                    <div class="data-table-overflow">
+                        <table class="table data-table">
+                            <thead class="data-table-head">
+                            <tr>
+                                <th scope="col">S.No.</th>
+                                <th scope="col">Operator Name</th>
+                                <th scope="col">Conatct Number</th>
+                                <th scope="col">Email ID</th>
+                                <th scope="col">Added on</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Edit</th>
+                                <th scope="col">Edit Password</th>
+                            </tr>
+                            </thead>
+                            <tbody class="data-table-body">
+                            {% for blog in current_page.object_list %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ blog.full_name }}</td>
+                                    <td>{{ blog.phone }}</td>
+                                    <td>{{ blog.email }}</td>
+                                    <td>{{ blog.created_at | date }}</td>
+                                    <td>{% if blog.is_active %}
+                                        <div class="status-container">
+                                            <div class="status-ico">
+                                                <div class="dot-active"></div>
+                                            </div>
+                                            <div class="status-mark">
+                                                <span>Active</span>
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <div class="status-container">
+                                            <div class="status-ico">
+                                                <div class="dot-deactive"></div>
+                                            </div>
+                                            <div class="status-mark">
+                                                <span>Deactive</span>
+                                            </div>
+                                        </div>
+                                    {% endif %} </td>
+                                    <td>
+                                        <button type="button" class="table-btn item-edit" data-bs-toggle="modal"
+                                                data-bs-target="#editOperator{{ blog.id }}">
+                                            <svg width="27" height="27" viewBox="0 0 27 27" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M5.56624 6.96289H4.15744C3.41017 6.96289 2.6935 7.2684 2.1651 7.81221C1.6367 8.35603 1.33984 9.0936 1.33984 9.86267V22.9117C1.33984 23.6807 1.6367 24.4183 2.1651 24.9621C2.6935 25.5059 3.41017 25.8114 4.15744 25.8114H16.8366C17.5839 25.8114 18.3006 25.5059 18.829 24.9621C19.3574 24.4183 19.6542 23.6807 19.6542 22.9117V21.4618"
+                                                      stroke="#252525" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                                <path d="M18.2483 4.06302L22.4747 8.41268M24.4259 6.36109C24.9807 5.79005 25.2924 5.01557 25.2924 4.208C25.2924 3.40044 24.9807 2.62595 24.4259 2.05492C23.871 1.48389 23.1185 1.16309 22.3338 1.16309C21.5491 1.16309 20.7966 1.48389 20.2417 2.05492L8.38672 14.2122V18.5619H12.6131L24.4259 6.36109Z"
+                                                      stroke="#252525" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="table-btn item-edit" data-bs-toggle="modal"
+                                                data-bs-target="#editPasswordOperator{{ blog.id }}">
+                                            <svg width="27" height="27" viewBox="0 0 27 27" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M5.56624 6.96289H4.15744C3.41017 6.96289 2.6935 7.2684 2.1651 7.81221C1.6367 8.35603 1.33984 9.0936 1.33984 9.86267V22.9117C1.33984 23.6807 1.6367 24.4183 2.1651 24.9621C2.6935 25.5059 3.41017 25.8114 4.15744 25.8114H16.8366C17.5839 25.8114 18.3006 25.5059 18.829 24.9621C19.3574 24.4183 19.6542 23.6807 19.6542 22.9117V21.4618"
+                                                      stroke="#252525" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                                <path d="M18.2483 4.06302L22.4747 8.41268M24.4259 6.36109C24.9807 5.79005 25.2924 5.01557 25.2924 4.208C25.2924 3.40044 24.9807 2.62595 24.4259 2.05492C23.871 1.48389 23.1185 1.16309 22.3338 1.16309C21.5491 1.16309 20.7966 1.48389 20.2417 2.05492L8.38672 14.2122V18.5619H12.6131L24.4259 6.36109Z"
+                                                      stroke="#252525" stroke-width="2" stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-foot">
+                        <div class="pagination">
+                            {% if current_page.has_previous %}
+                                <form action="{% url 'manage-operators' %}" method="get">
+                                    <input type="hidden" name="page" value="{{ current_page.previous_page_number }}">
+                                    <button class="pagination-btn">Previous</button>
+                                </form>
+                            {% endif %}
+                            {% for page in pages %}
+                                <form action="{% url 'manage-operators' %}" method="get">
+                                    <input type="hidden" name="page" value="{{ page }}">
+                                    <button class="pagination-btn
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                            {% with page|stringformat:"s" as page_str %}{% if request.GET.page == page_str %}page-active {% endif %}{% endwith %}">{{ page }}</button>
+                                </form>
+                            {% endfor %}
+                            {% if current_page.has_next %}
+                                <form action="{% url 'manage-operators' %}" method="get">
+                                    <input type="hidden" name="page" value="{{ current_page.next_page_number }}">
+                                    <button class="pagination-btn">Next</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block page_modals %}
+    <div class="modal fade" id="addOperator" tabindex="-1" aria-labelledby="addOperatorLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="custom-modal-header modal-header">
+                    <div class="page-body-top">
+                        <div class="page-name">
+                            <div class="page-name-ico modal-ico fill-primary">
+                                <svg width="36" height="34" viewBox="0 0 36 34" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2 30.4061C1.99977 28.3361 2.50159 26.297 3.46243 24.4635C4.42327 22.6301 5.81445 21.057 7.51669 19.8792C9.21892 18.7015 11.1814 17.9541 13.2359 17.7013C15.2903 17.4485 17.3755 17.6977 19.3125 18.4276"
+                                          stroke="white" stroke-width="3" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M33.0058 23.4069C33.6432 22.7696 34.0012 21.9052 34.0012 21.0039C34.0012 20.1026 33.6432 19.2382 33.0058 18.6008C32.3685 17.9635 31.5041 17.6055 30.6028 17.6055C29.7015 17.6055 28.8371 17.9635 28.1998 18.6008L21.7842 25.0196C21.4038 25.3998 21.1254 25.8697 20.9746 26.3859L19.6355 30.9776C19.5954 31.1153 19.593 31.2612 19.6285 31.4002C19.6641 31.5391 19.7364 31.6659 19.8378 31.7673C19.9392 31.8687 20.066 31.941 20.2049 31.9765C20.3438 32.0121 20.4898 32.0097 20.6274 31.9696L25.2192 30.6305C25.7354 30.4797 26.2053 30.2013 26.5855 29.8209L33.0058 23.4069Z"
+                                          stroke="white" stroke-width="3" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M14.8003 17.6044C19.2183 17.6044 22.7997 14.0229 22.7997 9.60495C22.7997 5.18696 19.2183 1.60547 14.8003 1.60547C10.3823 1.60547 6.80078 5.18696 6.80078 9.60495C6.80078 14.0229 10.3823 17.6044 14.8003 17.6044Z"
+                                          stroke="white" stroke-width="3" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="custom-modal-title">Add Operator</span>
+                        </div>
+                        <button type="button" class="page-name-ico modal-ico fill-secondary" data-bs-dismiss="modal"
+                                aria-label="Close">
+                            <svg width="31" height="31" viewBox="0 0 31 31" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.5 29.25C23.0939 29.25 29.25 23.0939 29.25 15.5C29.25 7.90608 23.0939 1.75 15.5 1.75C7.90608 1.75 1.75 7.90608 1.75 15.5C1.75 23.0939 7.90608 29.25 15.5 29.25Z"
+                                      stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M19.625 11.375L11.375 19.625" stroke="white" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.375 11.375L19.625 19.625" stroke="white" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="custom-modal-body modal-body">
+                    <div class="information-container">
+                        <form class="information-form" action="{% url 'manage-operators' %}" method="post">
+                            {% csrf_token %}
+                            <div class="information operator-information">
+                                <label for="OperatorName">Operator Name</label>
+                                {{ form.full_name }}
+                            </div>
+                            <div class="information operator-information">
+                                <label for="conatctNumber">Contact Number</label>
+                                {{ form.phone }}
+                            </div>
+                            <div class="information operator-information">
+                                <label for="emailID">Email ID</label>
+                                {{ form.email }}
+                            </div>
+                            <div class="information operator-information">
+                                <label for="selstatus">IS ACTIVE</label>
+                                {{ form.is_active }}
+                            </div>
+                            <div class="information operator-information password-field">
+                                <label for="setPasswd">Set Password</label>
+                                {{ form.password }}
+                                <button type="button" class="show-password">
+                                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M2.99154 15.4211C2.89084 15.1498 2.89084 14.8513 2.99154 14.5801C3.97235 12.2019 5.63721 10.1685 7.77506 8.73764C9.91291 7.30681 12.4275 6.54297 15 6.54297C17.5724 6.54297 20.087 7.30681 22.2249 8.73764C24.3627 10.1685 26.0276 12.2019 27.0084 14.5801C27.1091 14.8513 27.1091 15.1498 27.0084 15.4211C26.0276 17.7992 24.3627 19.8326 22.2249 21.2635C20.087 22.6943 17.5724 23.4581 15 23.4581C12.4275 23.4581 9.91291 22.6943 7.77506 21.2635C5.63721 19.8326 3.97235 17.7992 2.99154 15.4211Z"
+                                              stroke="black" stroke-width="2" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M15 18.625C17.002 18.625 18.625 17.002 18.625 15C18.625 12.998 17.002 11.375 15 11.375C12.998 11.375 11.375 12.998 11.375 15C11.375 17.002 12.998 18.625 15 18.625Z"
+                                              stroke="black" stroke-width="2" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="information operator-information password-field">
+                                <label for="cnfPasswd">Confirm Password</label>
+                                {{ form.confirm_password }}
+                                <button type="button" class="show-password">
+                                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M2.99154 15.4211C2.89084 15.1498 2.89084 14.8513 2.99154 14.5801C3.97235 12.2019 5.63721 10.1685 7.77506 8.73764C9.91291 7.30681 12.4275 6.54297 15 6.54297C17.5724 6.54297 20.087 7.30681 22.2249 8.73764C24.3627 10.1685 26.0276 12.2019 27.0084 14.5801C27.1091 14.8513 27.1091 15.1498 27.0084 15.4211C26.0276 17.7992 24.3627 19.8326 22.2249 21.2635C20.087 22.6943 17.5724 23.4581 15 23.4581C12.4275 23.4581 9.91291 22.6943 7.77506 21.2635C5.63721 19.8326 3.97235 17.7992 2.99154 15.4211Z"
+                                              stroke="black" stroke-width="2" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M15 18.625C17.002 18.625 18.625 17.002 18.625 15C18.625 12.998 17.002 11.375 15 11.375C12.998 11.375 11.375 12.998 11.375 15C11.375 17.002 12.998 18.625 15 18.625Z"
+                                              stroke="black" stroke-width="2" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="submit-delete">
+                                <button type="submit" class="br-btn br-btn-gradient-left">Add</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% for form in forms %}
+        <div class="modal fade" id="editOperator{{ form.instance.id }}" tabindex="-1"
+             aria-labelledby="editOperatorLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="custom-modal-header modal-header">
+                        <div class="page-body-top">
+                            <div class="page-name">
+                                <div class="page-name-ico modal-ico fill-primary">
+                                    <svg width="36" height="34" viewBox="0 0 36 34" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M2 30.4061C1.99977 28.3361 2.50159 26.297 3.46243 24.4635C4.42327 22.6301 5.81445 21.057 7.51669 19.8792C9.21892 18.7015 11.1814 17.9541 13.2359 17.7013C15.2903 17.4485 17.3755 17.6977 19.3125 18.4276"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M33.0058 23.4069C33.6432 22.7696 34.0012 21.9052 34.0012 21.0039C34.0012 20.1026 33.6432 19.2382 33.0058 18.6008C32.3685 17.9635 31.5041 17.6055 30.6028 17.6055C29.7015 17.6055 28.8371 17.9635 28.1998 18.6008L21.7842 25.0196C21.4038 25.3998 21.1254 25.8697 20.9746 26.3859L19.6355 30.9776C19.5954 31.1153 19.593 31.2612 19.6285 31.4002C19.6641 31.5391 19.7364 31.6659 19.8378 31.7673C19.9392 31.8687 20.066 31.941 20.2049 31.9765C20.3438 32.0121 20.4898 32.0097 20.6274 31.9696L25.2192 30.6305C25.7354 30.4797 26.2053 30.2013 26.5855 29.8209L33.0058 23.4069Z"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M14.8003 17.6044C19.2183 17.6044 22.7997 14.0229 22.7997 9.60495C22.7997 5.18696 19.2183 1.60547 14.8003 1.60547C10.3823 1.60547 6.80078 5.18696 6.80078 9.60495C6.80078 14.0229 10.3823 17.6044 14.8003 17.6044Z"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="custom-modal-title">Edit Operator</span>
+                            </div>
+                            <button type="button" class="page-name-ico modal-ico fill-secondary" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                <svg width="31" height="31" viewBox="0 0 31 31" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15.5 29.25C23.0939 29.25 29.25 23.0939 29.25 15.5C29.25 7.90608 23.0939 1.75 15.5 1.75C7.90608 1.75 1.75 7.90608 1.75 15.5C1.75 23.0939 7.90608 29.25 15.5 29.25Z"
+                                          stroke="white" stroke-width="3" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M19.625 11.375L11.375 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.375 11.375L19.625 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="custom-modal-body modal-body">
+                        <div class="information-container">
+                            <form class="information-form" action="{% url 'update-operator' %}" method="post">
+                                {% csrf_token %}
+                                {{ form.id_for_ref }}
+                                <div class="information operator-information">
+                                    <label for="editOperatorName">Operator Name</label>
+                                    {{ form.full_name }}
+                                </div>
+                                <div class="information operator-information">
+                                    <label for="editConatctNumber">Contact Number</label>
+                                    {{ form.phone }}
+                                </div>
+                                <div class="information operator-information">
+                                    <label for="editEmailID">Email ID</label>
+                                    {{ form.email }}
+                                </div>
+                                <div class="information operator-information">
+                                    <label for="editSelstatus">IS ACTIVE</label>
+                                    {{ form.is_active }}
+                                </div>
+                                <div class="submit-delete">
+                                    <button type="submit" class="br-btn br-btn-gradient-left">Update</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    {% for form in password_forms %}
+        <div class="modal fade" id="editPasswordOperator{{ form.instance.id }}" tabindex="-1"
+             aria-labelledby="editOperatorLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="custom-modal-header modal-header">
+                        <div class="page-body-top">
+                            <div class="page-name">
+                                <div class="page-name-ico modal-ico fill-primary">
+                                    <svg width="36" height="34" viewBox="0 0 36 34" fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M2 30.4061C1.99977 28.3361 2.50159 26.297 3.46243 24.4635C4.42327 22.6301 5.81445 21.057 7.51669 19.8792C9.21892 18.7015 11.1814 17.9541 13.2359 17.7013C15.2903 17.4485 17.3755 17.6977 19.3125 18.4276"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M33.0058 23.4069C33.6432 22.7696 34.0012 21.9052 34.0012 21.0039C34.0012 20.1026 33.6432 19.2382 33.0058 18.6008C32.3685 17.9635 31.5041 17.6055 30.6028 17.6055C29.7015 17.6055 28.8371 17.9635 28.1998 18.6008L21.7842 25.0196C21.4038 25.3998 21.1254 25.8697 20.9746 26.3859L19.6355 30.9776C19.5954 31.1153 19.593 31.2612 19.6285 31.4002C19.6641 31.5391 19.7364 31.6659 19.8378 31.7673C19.9392 31.8687 20.066 31.941 20.2049 31.9765C20.3438 32.0121 20.4898 32.0097 20.6274 31.9696L25.2192 30.6305C25.7354 30.4797 26.2053 30.2013 26.5855 29.8209L33.0058 23.4069Z"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                        <path d="M14.8003 17.6044C19.2183 17.6044 22.7997 14.0229 22.7997 9.60495C22.7997 5.18696 19.2183 1.60547 14.8003 1.60547C10.3823 1.60547 6.80078 5.18696 6.80078 9.60495C6.80078 14.0229 10.3823 17.6044 14.8003 17.6044Z"
+                                              stroke="white" stroke-width="3" stroke-linecap="round"
+                                              stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="custom-modal-title">Edit Password</span>
+                            </div>
+                            <button type="button" class="page-name-ico modal-ico fill-secondary" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                <svg width="31" height="31" viewBox="0 0 31 31" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15.5 29.25C23.0939 29.25 29.25 23.0939 29.25 15.5C29.25 7.90608 23.0939 1.75 15.5 1.75C7.90608 1.75 1.75 7.90608 1.75 15.5C1.75 23.0939 7.90608 29.25 15.5 29.25Z"
+                                          stroke="white" stroke-width="3" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M19.625 11.375L11.375 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11.375 11.375L19.625 19.625" stroke="white" stroke-width="3"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="custom-modal-body modal-body">
+                        <div class="information-container">
+                            <form class="information-form" action="{% url 'update-operator-password' %}" method="post">
+                                {% csrf_token %}
+                                {{ form.id_for_ref }}
+                                <div class="information operator-information password-field">
+                                    <label for="setPasswd">Set Password</label>
+                                    {{ form.password }}
+                                    <button type="button" class="show-password">
+                                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M2.99154 15.4211C2.89084 15.1498 2.89084 14.8513 2.99154 14.5801C3.97235 12.2019 5.63721 10.1685 7.77506 8.73764C9.91291 7.30681 12.4275 6.54297 15 6.54297C17.5724 6.54297 20.087 7.30681 22.2249 8.73764C24.3627 10.1685 26.0276 12.2019 27.0084 14.5801C27.1091 14.8513 27.1091 15.1498 27.0084 15.4211C26.0276 17.7992 24.3627 19.8326 22.2249 21.2635C20.087 22.6943 17.5724 23.4581 15 23.4581C12.4275 23.4581 9.91291 22.6943 7.77506 21.2635C5.63721 19.8326 3.97235 17.7992 2.99154 15.4211Z"
+                                                  stroke="black" stroke-width="2" stroke-linecap="round"
+                                                  stroke-linejoin="round"/>
+                                            <path d="M15 18.625C17.002 18.625 18.625 17.002 18.625 15C18.625 12.998 17.002 11.375 15 11.375C12.998 11.375 11.375 12.998 11.375 15C11.375 17.002 12.998 18.625 15 18.625Z"
+                                                  stroke="black" stroke-width="2" stroke-linecap="round"
+                                                  stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="information operator-information password-field">
+                                    <label for="cnfPasswd">Confirm Password</label>
+                                    {{ form.confirm_password }}
+                                    <button type="button" class="show-password">
+                                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M2.99154 15.4211C2.89084 15.1498 2.89084 14.8513 2.99154 14.5801C3.97235 12.2019 5.63721 10.1685 7.77506 8.73764C9.91291 7.30681 12.4275 6.54297 15 6.54297C17.5724 6.54297 20.087 7.30681 22.2249 8.73764C24.3627 10.1685 26.0276 12.2019 27.0084 14.5801C27.1091 14.8513 27.1091 15.1498 27.0084 15.4211C26.0276 17.7992 24.3627 19.8326 22.2249 21.2635C20.087 22.6943 17.5724 23.4581 15 23.4581C12.4275 23.4581 9.91291 22.6943 7.77506 21.2635C5.63721 19.8326 3.97235 17.7992 2.99154 15.4211Z"
+                                                  stroke="black" stroke-width="2" stroke-linecap="round"
+                                                  stroke-linejoin="round"/>
+                                            <path d="M15 18.625C17.002 18.625 18.625 17.002 18.625 15C18.625 12.998 17.002 11.375 15 11.375C12.998 11.375 11.375 12.998 11.375 15C11.375 17.002 12.998 18.625 15 18.625Z"
+                                                  stroke="black" stroke-width="2" stroke-linecap="round"
+                                                  stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="submit-delete">
+                                    <button type="submit" class="br-btn br-btn-gradient-left">Update</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+
+{% endblock %}

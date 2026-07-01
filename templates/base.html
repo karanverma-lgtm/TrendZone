@@ -1,0 +1,280 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trendzone India</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D62ZHJRYZF"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'G-D62ZHJRYZF');
+    </script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Trendzone India" />
+    <meta name="description" content="Trendzone India – A leading buying house since 2009, specializing in quality home textiles & décor. Based in Gurugram & Panipat, we deliver expertise & excellence globally.">
+
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/images/favicon.png' %}">
+
+    <meta property="og:title" content="Trendzone India">
+    <meta property="og:description" content="Trendzone India – A leading buying house since 2009, specializing in quality home textiles & décor. Based in Gurugram & Panipat, we deliver expertise & excellence globally.">
+    <meta property="og:url" content="https://trendzoneindia.com/">
+    <meta name="image" property="og:image" content="{{request.scheme}}://{{request.META.HTTP_HOST}}{% static 'assets/images/logo.png' %}"/>
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_IN">
+
+    <meta property="twitter:card" content="{{request.scheme}}://{{request.META.HTTP_HOST}}{% static 'assets/images/logo.png' %}"/>
+    <meta property="twitter:image" content="{{request.scheme}}://{{request.META.HTTP_HOST}}{% static 'assets/images/logo.png' %}"/>
+    <meta property="twitter:title" content="Trendzone India"/>
+    <meta property="twitter:url" content="https://trendzoneindia.com/">
+    <meta property="twitter:description" content="Trendzone India – A leading buying house since 2009, specializing in quality home textiles & décor. Based in Gurugram & Panipat, we deliver expertise & excellence globally.">
+
+    <meta name="apple-mobile-web-app-title" content="Trendzone India">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="{% url 'index' %}">
+
+    <meta name="google-site-verification" content="">
+    <meta name="msvalidate.01" content="">
+    <meta name="baidu-site-verification" content="">
+    <meta name="yandex-verification" content="">
+
+{#    <meta property="title" content="Trendzone India"/>#}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
+    <script src="https://flackr.github.io/scroll-timeline/dist/scroll-timeline.js"></script>
+
+    <style>
+          /* .auto-blur {
+            animation: autoBlurAnimation both;
+            animation-timeline: view();
+        } */
+
+        .summer-container img {
+            animation: autoShowAnimation both;
+            animation-timeline: view(70% 5%);
+        }
+    </style>
+</head>
+<body>
+<main>
+    {% block content %}
+
+    {% endblock %}
+</main>
+<footer class="tzi-footer">
+    <div class="foot-top">
+        <div class="foot-logo">
+            <svg width="159" height="44" viewBox="0 0 159 44" fill="none" xmlns="http://www.w3.org/2000/svg"
+                 xmlns:xlink="http://www.w3.org/1999/xlink">
+                <rect x="0.5" width="158" height="44" fill="url(#pattern0_829_24)"/>
+                <defs>
+                    <pattern id="pattern0_829_24" patternContentUnits="objectBoundingBox" width="1" height="1">
+                        <use xlink:href="#image0_829_24" transform="matrix(0.00483092 0 0 0.0173474 0 -0.00307422)"/>
+                    </pattern>
+                    <image id="image0_829_24" width="207" height="58"
+                           xlink:href="data:image/png;base64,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"/>
+                </defs>
+            </svg>
+        </div>
+        <p>TZI provides a seamless, professional experience from start to finish, ensuring you receive premium home
+            textiles crafted to your specifications, on time, every time. Your success is our priority, and we’re
+            committed to building lasting partnerships based on trust, efficiency, and excellence.</p>
+    </div>
+    <div class="foot-mid">
+        <div class="foot-nav">
+            <div class="foot-nav-container">
+                <div class="foot-nav-title"><span>Company</span></div>
+                <div class="foot-nav-links">
+                    <a href="{% url 'about' %}">About us</a>
+                    <a href="{% url 'contact' %}">Contact us</a>
+                    <a href="{% url 'careers' %}">Careers</a>
+                    <a href="{% url 'terms' %}">Terms & Conditions</a>
+                    <a href="{% url 'privacy' %}">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="foot-nav-container">
+                <div class="foot-nav-title"><span>Product</span></div>
+                <div class="foot-nav-links">
+                    <a href="{% url 'product' title="Towels" %}">Our Products</a>
+                    <a href="{% url 'services' %}">Our Services</a>
+                    <a href="{% url 'our-process' %}">Our Process</a>
+                    <a href="{% url 'faq' %}">FAQs</a>
+                </div>
+            </div>
+            <div class="foot-nav-container">
+                <div class="foot-nav-title"><span>Company</span></div>
+                <div class="foot-nav-links">
+                    <a href="{% url 'events' %}">Events</a>
+                    <a href="{% url 'blogs' %}">Blogs</a>
+                    <a href="{% url 'stakeholders' %}">Stakeholders</a>
+                    <a href="{% url 'csr' %}">Corporate social Responsibility</a>
+                    <a href="{% url 'strategic-randd' %}">Strategic Research & Development</a>
+                </div>
+            </div>
+        </div>
+        <div class="foot-addr">
+            <div class="addr-container">
+                <div class="addr-img">
+                    <svg width="20" height="25" viewBox="0 0 20 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 2.25186C7.93721 2.25186 5.9589 3.08181 4.50028 4.55914C3.04166 6.03647 2.22222 8.04016 2.22222 10.1294C2.22222 13.3502 4.20222 16.4573 6.37556 18.8645C7.48682 20.0907 8.69937 21.2187 10 22.2361C10.1941 22.0853 10.4219 21.9015 10.6833 21.6847C11.7276 20.8162 12.7103 19.8746 13.6244 18.8668C15.7978 16.4573 17.7778 13.3513 17.7778 10.1294C17.7778 8.04016 16.9583 6.03647 15.4997 4.55914C14.0411 3.08181 12.0628 2.25186 10 2.25186ZM10 25L9.37 24.5611L9.36667 24.5589L9.36 24.5532L9.33778 24.5375L9.25445 24.4778L8.95444 24.2561C7.43429 23.099 6.02208 21.8032 4.73556 20.3849C2.46444 17.8663 0 14.2212 0 10.1283C3.95203e-08 7.4421 1.05357 4.86593 2.92893 2.96651C4.8043 1.06708 7.34784 0 10 0C12.6522 0 15.1957 1.06708 17.0711 2.96651C18.9464 4.86593 20 7.4421 20 10.1283C20 14.2212 17.5356 17.8674 15.2644 20.3826C13.9783 21.8009 12.5664 23.0967 11.0467 24.2539C10.9201 24.3497 10.7923 24.4438 10.6633 24.5363L10.64 24.5521L10.6333 24.5577L10.6311 24.5589L10 25ZM10 7.87869C9.41063 7.87869 8.8454 8.11582 8.42865 8.53791C8.0119 8.96 7.77778 9.53249 7.77778 10.1294C7.77778 10.7263 8.0119 11.2988 8.42865 11.7209C8.8454 12.143 9.41063 12.3801 10 12.3801C10.5894 12.3801 11.1546 12.143 11.5713 11.7209C11.9881 11.2988 12.2222 10.7263 12.2222 10.1294C12.2222 9.53249 11.9881 8.96 11.5713 8.53791C11.1546 8.11582 10.5894 7.87869 10 7.87869ZM5.55556 10.1294C5.55556 8.93555 6.02381 7.79059 6.8573 6.9464C7.6908 6.10221 8.82126 5.62795 10 5.62795C11.1787 5.62795 12.3092 6.10221 13.1427 6.9464C13.9762 7.79059 14.4444 8.93555 14.4444 10.1294C14.4444 11.3233 13.9762 12.4682 13.1427 13.3124C12.3092 14.1566 11.1787 14.6309 10 14.6309C8.82126 14.6309 7.6908 14.1566 6.8573 13.3124C6.02381 12.4682 5.55556 11.3233 5.55556 10.1294Z"
+                              fill="white"/>
+                    </svg>
+                </div>
+                <div class="addr-text"><a
+                        href="{{ social_media.google_maps_url }}">{{ social_media.address }}, {{ social_media.pincode }}, {{ social_media.state.name_ascii }}, {{ social_media.country }}</a>
+                </div>
+            </div>
+            <div class="addr-container">
+                <div class="addr-img">
+                    <svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.7791 15.0323L16.3169 14.4936L15.0679 13.2283L14.5325 13.767L15.7791 15.0323ZM18.1201 14.2676L20.3739 15.5032L21.2172 13.9358L18.9646 12.7014L18.1201 14.2676ZM20.8068 17.9578L19.132 19.6382L20.3787 20.9023L22.0534 19.2231L20.8068 17.9578ZM18.1107 20.1781C16.4006 20.3398 11.978 20.1959 7.18733 15.3938L5.93955 16.658C11.1665 21.8989 16.1423 22.1557 18.2758 21.9548L18.1107 20.1781ZM7.18733 15.3938C2.62196 10.8153 1.8648 6.96582 1.77045 5.29497L0.00374266 5.39605C0.12168 7.49859 1.05929 11.7655 5.93955 16.658L7.18733 15.3938ZM8.80897 8.04445L9.14745 7.70433L7.90203 6.44019L7.56355 6.77912L8.80897 8.04445ZM9.41635 3.38151L7.93033 1.37887L6.5139 2.44917L7.99992 4.45062L9.41635 3.38151ZM2.9286 0.942423L1.07698 2.79761L2.32476 4.06294L4.1752 2.20775L2.9286 0.942423ZM8.18626 7.41178C7.56119 6.77912 7.56119 6.77912 7.56119 6.78149H7.55883L7.55529 6.78625C7.49924 6.84323 7.44906 6.90579 7.40551 6.97296C7.34182 7.0681 7.27224 7.19297 7.21327 7.35113C7.06971 7.75942 7.03395 8.19834 7.10949 8.62479C7.26752 9.65346 7.97043 11.0127 9.77016 12.818L11.0179 11.5526C9.33261 9.86395 8.93162 8.83647 8.85732 8.35126C8.82194 8.12056 8.8585 8.00639 8.86912 7.98023C8.87619 7.96437 8.87619 7.96199 8.86912 7.97309C8.8586 7.9895 8.84677 8.00502 8.83373 8.01947L8.82194 8.03136L8.81015 8.04207L8.18626 7.41178ZM9.77016 12.818C11.5711 14.6232 12.9262 15.3272 13.9475 15.4842C14.47 15.5651 14.891 15.5009 15.2106 15.3807C15.3897 15.3147 15.5569 15.2199 15.706 15.1001L15.7649 15.0466L15.7732 15.0394L15.7767 15.0359L15.7779 15.0335C15.7779 15.0335 15.7791 15.0323 15.1552 14.3996C14.5301 13.767 14.5337 13.7658 14.5337 13.7658L14.536 13.7634L14.5384 13.761L14.5455 13.7551L14.5572 13.7432L14.6021 13.7075C14.6131 13.7004 14.6103 13.7012 14.5938 13.7099C14.5643 13.7206 14.4487 13.7575 14.2164 13.7218C13.7281 13.6457 12.7021 13.2413 11.0179 11.5526L9.77016 12.818ZM7.93033 1.37768C6.72737 -0.239662 4.3639 -0.496533 2.9286 0.942423L4.1752 2.20775C4.80263 1.57866 5.91596 1.64406 6.5139 2.44917L7.93033 1.37768ZM1.77163 5.29616C1.74804 4.88469 1.93556 4.45419 2.32476 4.06413L1.0758 2.7988C0.442471 3.43384 -0.0564055 4.33289 0.00374266 5.39605L1.77163 5.29616ZM19.132 19.6382C18.8089 19.964 18.4598 20.1471 18.1119 20.1792L18.2758 21.9548C19.1427 21.8727 19.8515 21.4327 20.3798 20.9035L19.132 19.6382ZM9.14745 7.70433C10.3091 6.54008 10.3952 4.70036 9.41753 3.3827L8.00109 4.45181C8.47638 5.0928 8.40562 5.93358 7.90085 6.44138L9.14745 7.70433ZM20.3751 15.5044C21.3387 16.0324 21.4884 17.2764 20.8079 17.959L22.0557 19.2231C23.6361 17.6379 23.149 14.9942 21.2184 13.937L20.3751 15.5044ZM16.3169 14.4948C16.7698 14.0405 17.4986 13.9287 18.1213 14.2688L18.9658 12.7026C17.6873 12.001 16.1022 12.1948 15.0691 13.2294L16.3169 14.4948Z"
+                              fill="white"/>
+                    </svg>
+                </div>
+                <div class="addr-text"><a
+                        href="tel:{{ social_media.contact_number }}">+91 {{ social_media.contact_number }}</a></div>
+            </div>
+            <div class="addr-container">
+                <div class="addr-img">
+                    <svg width="23" height="18" viewBox="0 0 23 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.55 0H3.45C2.535 0 1.65748 0.355579 1.01048 0.988515C0.363481 1.62145 0 2.47989 0 3.375V14.625C0 15.5201 0.363481 16.3786 1.01048 17.0115C1.65748 17.6444 2.535 18 3.45 18H19.55C20.465 18 21.3425 17.6444 21.9895 17.0115C22.6365 16.3786 23 15.5201 23 14.625V3.375C23 2.47989 22.6365 1.62145 21.9895 0.988515C21.3425 0.355579 20.465 0 19.55 0ZM18.7795 2.25L11.5 7.59375L4.2205 2.25H18.7795ZM19.55 15.75H3.45C3.145 15.75 2.85249 15.6315 2.63683 15.4205C2.42116 15.2095 2.3 14.9234 2.3 14.625V3.65625L10.81 9.9C11.0091 10.0461 11.2512 10.125 11.5 10.125C11.7488 10.125 11.9909 10.0461 12.19 9.9L20.7 3.65625V14.625C20.7 14.9234 20.5788 15.2095 20.3632 15.4205C20.1475 15.6315 19.855 15.75 19.55 15.75Z"
+                              fill="white"/>
+                    </svg>
+                </div>
+                <div class="addr-text"><a href="mailto:{{ social_media.email }}">{{ social_media.email }}</a></div>
+            </div>
+        </div>
+    </div>
+    <div class="foot-bot">
+        <span>© 2025 Trendzone India. All Rights Reserved.</span>
+        {#        <div class="foot-socials">#}
+        {#            <a href="#">#}
+        {#                <svg width="19" height="14" viewBox="0 0 19 14" fill="none" xmlns="http://www.w3.org/2000/svg">#}
+        {#                    <path d="M18.1338 2.5439C18.0314 2.15182 17.8312 1.79426 17.5532 1.5068C17.2751 1.21934 16.929 1.01201 16.5491 0.905445C15.1407 0.506501 9.50623 0.500007 9.50623 0.500007C9.50623 0.500007 3.87262 0.493512 2.46331 0.874828C2.08371 0.986297 1.73826 1.19656 1.46013 1.48543C1.182 1.7743 0.980518 2.13208 0.875036 2.52441C0.503599 3.97731 0.500001 6.99072 0.500001 6.99072C0.500001 6.99072 0.496404 10.019 0.865143 11.457C1.072 12.2521 1.67907 12.8802 2.45072 13.0946C3.87352 13.4935 9.49274 13.5 9.49274 13.5C9.49274 13.5 15.1273 13.5065 16.5357 13.1261C16.9156 13.0197 17.2621 12.8129 17.5408 12.526C17.8195 12.2391 18.0209 11.8822 18.1248 11.4904C18.4972 10.0385 18.4999 7.02598 18.4999 7.02598C18.4999 7.02598 18.5179 3.99679 18.1338 2.5439ZM7.70391 9.7824L7.7084 4.21575L12.3914 7.00371L7.70391 9.7824Z"#}
+        {#                          fill="white"/>#}
+        {#                </svg>#}
+        {#            </a>#}
+        {#            <a href="#">#}
+        {#                <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">#}
+        {#                    <path d="M16.4766 2.67393C16.0638 3.2813 15.5648 3.81112 14.9988 4.24291C14.9988 4.40157 14.9988 4.56023 14.9988 4.72771C15.0033 7.60894 13.9599 10.3717 12.1024 12.3966C10.2448 14.4215 7.7285 15.5391 5.1177 15.499C3.60831 15.5045 2.11825 15.1244 0.764246 14.3884C0.691233 14.3532 0.644148 14.2736 0.644424 14.1856V14.0887C0.644424 13.9621 0.73741 13.8595 0.852113 13.8595C2.3358 13.8055 3.76656 13.2382 4.94195 12.2377C3.59901 12.2078 2.39071 11.3303 1.83463 9.9811C1.80655 9.90747 1.81529 9.82286 1.85771 9.75806C1.90013 9.69325 1.9701 9.65757 2.04232 9.66384C2.45047 9.70904 2.8627 9.66718 3.2565 9.54041C1.774 9.201 0.660059 7.84355 0.500637 6.18207C0.494975 6.10237 0.527357 6.02521 0.586095 5.97835C0.644824 5.93158 0.721419 5.92188 0.78821 5.95295C1.18604 6.14658 1.61551 6.24854 2.05031 6.25256C0.751286 5.31223 0.190192 3.52359 0.684361 1.89826C0.735375 1.74033 0.857926 1.62365 1.00698 1.59112C1.15603 1.55858 1.30962 1.61498 1.41127 1.7396C3.16422 3.79731 5.5728 5.0235 8.12912 5.15961C8.0637 4.87143 8.03152 4.57526 8.0333 4.27817C8.05721 2.72032 8.93116 1.33256 10.246 0.764581C11.5608 0.196609 13.0562 0.560816 14.0323 1.68671C14.6976 1.54692 15.3408 1.30044 15.9414 0.955111C15.9854 0.924816 16.0412 0.924816 16.0852 0.955111C16.1127 1.00366 16.1127 1.06522 16.0852 1.11377C15.7943 1.84855 15.3028 2.46483 14.6793 2.87666C15.2253 2.80683 15.7617 2.66478 16.2769 2.45357C16.3203 2.42101 16.3773 2.42101 16.4207 2.45357C16.457 2.47191 16.4842 2.50698 16.495 2.54944C16.5057 2.5919 16.499 2.63744 16.4766 2.67393Z"#}
+        {#                          fill="white"/>#}
+        {#                </svg>#}
+        {#            </a>#}
+        {#            <a href="#">#}
+        {#                <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">#}
+        {#                    <path fill-rule="evenodd" clip-rule="evenodd"#}
+        {#                          d="M2.27778 0H14.7222C15.7041 0 16.5 0.795938 16.5 1.77778V14.2222C16.5 15.2041 15.7041 16 14.7222 16H2.27778C1.29594 16 0.5 15.2041 0.5 14.2222V1.77778C0.5 0.795938 1.29594 0 2.27778 0ZM4.94444 13.3333C5.1899 13.3333 5.38889 13.1343 5.38889 12.8889V6.66667C5.38889 6.42124 5.1899 6.22222 4.94444 6.22222H3.61111C3.36565 6.22222 3.16667 6.42124 3.16667 6.66667V12.8889C3.16667 13.1343 3.36565 13.3333 3.61111 13.3333H4.94444ZM4.27778 5.33333C3.5414 5.33333 2.94444 4.73638 2.94444 4C2.94444 3.26362 3.5414 2.66667 4.27778 2.66667C5.01416 2.66667 5.61111 3.26362 5.61111 4C5.61111 4.73638 5.01416 5.33333 4.27778 5.33333ZM13.3889 13.3333C13.6343 13.3333 13.8333 13.1343 13.8333 12.8889V8.8C13.8622 7.38738 12.8179 6.1818 11.4156 6.00889C10.4351 5.91933 9.48516 6.37724 8.94444 7.2V6.66667C8.94444 6.42124 8.74542 6.22222 8.5 6.22222H7.16667C6.92124 6.22222 6.72222 6.42124 6.72222 6.66667V12.8889C6.72222 13.1343 6.92124 13.3333 7.16667 13.3333H8.5C8.74542 13.3333 8.94444 13.1343 8.94444 12.8889V9.55556C8.94444 8.8192 9.54142 8.22222 10.2778 8.22222C11.0141 8.22222 11.6111 8.8192 11.6111 9.55556V12.8889C11.6111 13.1343 11.8101 13.3333 12.0556 13.3333H13.3889Z"#}
+        {#                          fill="white"/>#}
+        {#                </svg>#}
+        {#            </a>#}
+        {#        </div>#}
+    </div>
+</footer>
+<div class="mobile-bottom-bar">
+    <a {% if request.resolver_match.url_name == "index" %}
+        class="mob-op-active"
+    {% endif %} href="{% url 'index' %}">
+        <svg width="34" height="37" viewBox="0 0 34 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 34.332V20.9987C22 20.5567 21.8244 20.1327 21.5118 19.8202C21.1993 19.5076 20.7754 19.332 20.3333 19.332H13.6667C13.2246 19.332 12.8007 19.5076 12.4882 19.8202C12.1756 20.1327 12 20.5567 12 20.9987V34.332"
+                  stroke="#7A097D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 15.9995C1.99988 15.5146 2.10556 15.0355 2.30965 14.5957C2.51374 14.1558 2.81133 13.7658 3.18167 13.4528L14.8483 3.45446C15.45 2.94597 16.2123 2.66699 17 2.66699C17.7877 2.66699 18.55 2.94597 19.1517 3.45446L30.8183 13.4528C31.1887 13.7658 31.4863 14.1558 31.6904 14.5957C31.8944 15.0355 32.0001 15.5146 32 15.9995V30.9995C32 31.8835 31.6488 32.7314 31.0237 33.3565C30.3986 33.9816 29.5507 34.3328 28.6667 34.3328H5.33333C4.44928 34.3328 3.60143 33.9816 2.97631 33.3565C2.35119 32.7314 2 31.8835 2 30.9995V15.9995Z"
+                  stroke="#7A097D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Home</span>
+    </a>
+    <a {% if request.resolver_match.url_name == "services" %}
+        class="mob-op-active"
+    {% endif %} href="{% url 'services' %}">
+        <svg width="37" height="37" viewBox="0 0 37 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30.9444 2.5H6.05556C4.09188 2.5 2.5 4.09188 2.5 6.05556V30.9444C2.5 32.9081 4.09188 34.5 6.05556 34.5H30.9444C32.9081 34.5 34.5 32.9081 34.5 30.9444V6.05556C34.5 4.09188 32.9081 2.5 30.9444 2.5Z"
+                  stroke="#7A097D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.3906 9.61035V22.0548" stroke="#7A097D" stroke-width="4" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+            <path d="M18.5 9.61035V16.7215" stroke="#7A097D" stroke-width="4" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+            <path d="M25.6094 9.61035V25.6104" stroke="#7A097D" stroke-width="4" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+        <span>Services</span>
+    </a>
+    <a {% if request.resolver_match.url_name == "product" %}
+        class="mob-op-active"
+    {% endif %} href="{% url 'product' title="Towels" %}">
+        <svg width="41" height="37" viewBox="0 0 41 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M36.5004 2.5H4.50043C3.51859 2.5 2.72266 3.29594 2.72266 4.27778V9.61111C2.72266 10.593 3.51859 11.3889 4.50043 11.3889H36.5004C37.4823 11.3889 38.2782 10.593 38.2782 9.61111V4.27778C38.2782 3.29594 37.4823 2.5 36.5004 2.5Z"
+                  stroke="#7A097D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.27734 11.3887V30.9442C6.27734 31.8872 6.65195 32.7916 7.31874 33.4584C7.98554 34.1252 8.88991 34.4998 9.8329 34.4998H31.1662C32.1092 34.4998 33.0136 34.1252 33.6804 33.4584C34.3472 32.7916 34.7218 31.8872 34.7218 30.9442V11.3887"
+                  stroke="#7A097D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.9453 18.5H24.0564" stroke="#7A097D" stroke-width="4" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+        <span>Products</span>
+    </a>
+    <a {% if request.resolver_match.url_name == "about" %}
+        class="mob-op-active"
+    {% endif %} href="{% url 'about' %}">
+        <svg width="37" height="37" viewBox="0 0 37 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.5 34.5C27.3366 34.5 34.5 27.3366 34.5 18.5C34.5 9.66344 27.3366 2.5 18.5 2.5C9.66344 2.5 2.5 9.66344 2.5 18.5C2.5 27.3366 9.66344 34.5 18.5 34.5Z"
+                  stroke="#7A097D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18.5 24.9V18.5" stroke="#7A097D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18.5 12.0996H18.516" stroke="#7A097D" stroke-width="4" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+        <span>About</span>
+    </a>
+    <a {% if request.resolver_match.url_name == "contact" %}
+        class="mob-op-active"
+    {% endif %} href="{% url 'contact' %}">
+        <svg width="37" height="36" viewBox="0 0 37 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.4327 30.633C15.6459 32.2812 19.342 32.7277 22.8552 31.8919C26.3683 31.0561 29.4675 28.9929 31.5941 26.0743C33.7207 23.1557 34.735 19.5735 34.4541 15.9732C34.1732 12.3729 32.6157 8.99135 30.0622 6.43783C27.5087 3.88432 24.1271 2.32679 20.5268 2.04592C16.9265 1.76505 13.3443 2.77931 10.4257 4.90592C7.50705 7.03254 5.44395 10.1317 4.60813 13.6448C3.77232 17.158 4.21877 20.8542 5.86703 24.0673L2.5 34L12.4327 30.633Z"
+                  stroke="#7A097D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M25.7328 12.4512C24.9461 11.68 23.8883 11.248 22.7867 11.248C21.685 11.248 20.6273 11.68 19.8405 12.4512L19.3355 13.1246L18.7462 12.6195C18.3603 12.2018 17.8912 11.8695 17.369 11.644C16.8469 11.4185 16.2834 11.3048 15.7146 11.3103C15.1459 11.3158 14.5847 11.4402 14.067 11.6757C13.5493 11.9112 13.0866 12.2524 12.7088 12.6775C12.3309 13.1026 12.0463 13.6021 11.8731 14.1438C11.6999 14.6856 11.6421 15.2575 11.7034 15.823C11.7646 16.3884 11.9436 16.9347 12.2287 17.4268C12.5139 17.9189 12.8989 18.3459 13.359 18.6802L19.4196 24.5725L25.4803 18.6802C27.5005 16.6599 27.3322 14.1347 25.817 12.4512"
+                  stroke="#7A097D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Contact</span>
+    </a>
+</div>
+<aside class="sidebar">
+    <button class="tzi-btn nav-btn sidebar-close" onclick="sidebarToggleClose()">
+        <img class="nav-toggle" src="{% static 'assets/images/nav-close.png' %}" alt="nav-option">
+    </button>
+    <div class="tzi-sidebar-body">
+        <a class="underline-animation" href="{% url 'index' %}">Home</a>
+        <a class="underline-animation" href="{% url 'services' %}">Services</a>
+        <a class="underline-animation" href="{% url 'our-process' %}">Process</a>
+        <a class="underline-animation" href="{% url 'product' title="Towels" %}">Products</a>
+        <a class="underline-animation" href="{% url 'events' %}">Events</a>
+        <a class="underline-animation" href="{% url 'blogs' %}">Blogs</a>
+        <a class="underline-animation" href="{% url 'about' %}">About</a>
+        <a class="underline-animation" href="{% url 'csr' %}">CSR</a>
+        <a class="underline-animation" href="{% url 'stakeholders' %}">Our Stakeholders</a>
+        <a class="underline-animation" href="{% url 'strategic-randd' %}">Strategic R&D</a>
+        <a class="text-bg underline-animation" href="{% url 'contact' %}">Contact</a>
+    </div>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+        integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+        integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://unpkg.com/lenis@1.0.45-dev.0/dist/lenis.min.js"></script>
+<script src="{% static 'assets/js/script.js' %}"></script>
+{% load sweetify %}
+{% sweetify %}
+</body>
+</html>

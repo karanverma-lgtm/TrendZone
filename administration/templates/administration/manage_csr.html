@@ -1,0 +1,48 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% block content %}
+    <div class="page-body">
+        <div class="page-body-top">
+            <div class="page-name">
+                <div class="page-name-ico">
+                    <svg width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.00077 30.9055C3.81313 29.4744 5.29202 28.0419 7.65534 27.7157C9.7013 27.7152 11.6709 28.4927 13.1649 29.8906C13.9402 30.4337 14.8367 30.7788 15.7761 30.8957C16.7155 31.0126 17.6692 30.8978 18.554 30.5613C19.4388 30.2248 20.2277 29.6768 20.852 28.9652C21.4763 28.2536 21.9169 27.4 22.1354 26.479C23.0761 26.6467 24.045 26.5454 24.9307 26.1867C25.8164 25.8281 26.5828 25.2267 27.1418 24.4517C27.7007 23.6767 28.0295 22.7596 28.0903 21.806C28.1511 20.8524 27.9415 19.901 27.4854 19.0613C28.3166 18.7928 29.0644 18.3143 29.6564 17.6721C30.2485 17.0299 30.6647 16.2458 30.8649 15.3956C31.0651 14.5454 31.0425 13.6579 30.7992 12.819C30.5559 11.9801 30.1002 11.2182 29.4761 10.607C29.9474 10.1358 30.3212 9.57636 30.5762 8.96064C30.8313 8.34493 30.9625 7.68502 30.9625 7.01858C30.9625 6.35214 30.8313 5.69222 30.5762 5.07651C30.3212 4.4608 29.9474 3.90135 29.4761 3.43011C29.0049 2.95886 28.4455 2.58505 27.8297 2.33001C27.214 2.07498 26.5541 1.94371 25.8877 1.94371C24.5417 1.94371 23.2509 2.47838 22.2992 3.43011C21.688 2.80608 20.9261 2.35038 20.0873 2.10708C19.2484 1.86379 18.3609 1.84114 17.5107 2.04134C16.6605 2.24153 15.8763 2.65779 15.2341 3.24983C14.5919 3.84187 14.1134 4.58964 13.8449 5.4208C13.0052 4.96478 12.0538 4.75511 11.1002 4.81591C10.1466 4.87672 9.22955 5.20552 8.45457 5.76449C7.67958 6.32346 7.07816 7.08989 6.71952 7.97556C6.36087 8.86124 6.25957 9.83018 6.42728 10.7709C5.51423 10.9932 4.66888 11.4341 3.96401 12.0556C3.25913 12.6771 2.71584 13.4606 2.38089 14.3386C2.04595 15.2167 1.92938 16.1629 2.04122 17.096C2.15307 18.0291 2.48997 18.921 3.02295 19.6949C4.17416 21.3652 5.49355 23.2385 5.19053 25.2509C4.79326 27.6331 3.47096 29.067 2.00077 30.9055Z"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2.00073 30.9065L23.749 9.1582" stroke="white" stroke-width="3" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>Corporate Social Responsibility Page</span>
+            </div>
+        </div>
+        <div class="information-container">
+            <form class="information-form" action="{% url 'manage-csrs' %}" method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="information-textarea">
+                    {{ form.title.errors }}
+                    <label for="{{ form.title.id_for_label }}">Title</label>
+                    {{ form.title }}
+                </div>
+                <div class="information-textarea">
+                    {{ form.sub_heading.errors }}
+                    <label for="{{ form.sub_heading.id_for_label }}">Sub Heading</label>
+                    {{ form.sub_heading }}
+                </div>
+                <div class="information-textarea">
+                    {{ form.short_description.errors }}
+                    <label for="{{ form.short_description.id_for_label }}">Short Description</label>
+                    {{ form.short_description }}
+                </div>
+                <div class="information-textarea">
+                    {{ form.page_content.errors }}
+                    <label for="{{ form.page_content.id_for_label }}">Page Content</label>
+                    {{ form.page_content }}
+                </div>
+                <div class="information-submit">
+                    <button type="submit" class="br-btn br-btn-gradient-right">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

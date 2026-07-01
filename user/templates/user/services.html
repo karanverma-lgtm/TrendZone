@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <section class="services-container-section page-container custom-container">
+        {% include 'navbar.html' %}
+        <div class="service-page-heading">
+            <h1 class="text-bg">{{ page_header.title }}</h1>
+            <p>{{ page_header.page_content }}</p>
+        </div>
+        <span class="scroll-down text-bg">Scroll Down</span>
+    </section>
+    <section class="services-data-section custom-container">
+        {% for service in services %}
+            <div class="service-card-container summer-container">
+                <h3>{{ service.title }}</h3>
+                {{ service.service_content | safe }}
+                <img src="{{ service.image.url }}" alt="">
+            </div>
+        {% endfor %}
+
+    </section>
+{% endblock %}

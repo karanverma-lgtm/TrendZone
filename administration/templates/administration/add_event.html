@@ -1,0 +1,124 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% load tz %}
+{% block content %}
+    <div class="page-body">
+        <div class="page-body-top add-form-top">
+            <div class="page-name">
+                <div class="page-name-ico fill-primary">
+                    <svg width="33" height="40" viewBox="0 0 33 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M30.9452 23.3489L27.1462 19.5499C26.4699 18.887 25.5606 18.5156 24.6135 18.5156C23.6665 18.5156 22.7572 18.887 22.0809 19.5499L12.312 29.3187"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 33.8439V6.70816C2 5.50869 2.47649 4.35835 3.32464 3.51019C4.1728 2.66204 5.32314 2.18555 6.52262 2.18555H29.1357C29.6155 2.18555 30.0756 2.37614 30.4149 2.7154C30.7541 3.05467 30.9447 3.5148 30.9447 3.99459V36.5574C30.9447 37.0372 30.7541 37.4974 30.4149 37.8366C30.0756 38.1759 29.6155 38.3665 29.1357 38.3665H6.52262C5.32314 38.3665 4.1728 37.89 3.32464 37.0418C2.47649 36.1937 2 35.0433 2 33.8439ZM2 33.8439C2 32.6444 2.47649 31.494 3.32464 30.6459C4.1728 29.7977 5.32314 29.3212 6.52262 29.3212H30.9447"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.8544 16.6581C14.8526 16.6581 16.4725 15.0382 16.4725 13.04C16.4725 11.0418 14.8526 9.42188 12.8544 9.42188C10.8562 9.42188 9.23633 11.0418 9.23633 13.04C9.23633 15.0382 10.8562 16.6581 12.8544 16.6581Z"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>Add Event</span>
+            </div>
+            <button type="button" class="page-name-ico modal-ico fill-secondary" onclick="window.history.back()">
+                <svg width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13.5 25L2 13.5L13.5 2" stroke="white" stroke-width="3" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                    <path d="M25 13.5H2" stroke="white" stroke-width="3" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="information-container">
+            <form class="information-form" action="{% url 'add-event' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.non_field_errors}}
+                <div class="information-textarea">
+                    {{ form.title.errors }}
+                    <label for="eventTitle">Title</label>
+                    {{ form.title }}
+                </div>
+                <div class="information-textarea information-mid">
+                    {{ form.location.errors }}
+                    <label for="eventLoaction">Location</label>
+                   {{ form.location }}
+                </div>
+                <div class="information">
+                    {{ form.event_date.errors }}
+                    <label for="eventDate">Event Date</label>
+                    {{ form.event_date }}
+                </div>
+                <div class="information-textarea">
+                    {{ form.banner_image.errors }}
+                    <span>Banner Image</span>
+                    <!-- <label class="information-image" for="productImgs">
+                        <div class="product-img-section">
+                            <div class="product-img-logo">
+                                <svg width="74" height="74" viewBox="0 0 74 74" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M57.4021 70.9997H9.80026C7.99672 70.9997 6.26705 70.2833 4.99175 69.008C3.71645 67.7327 3 66.003 3 64.1995V16.5977"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M70.9991 40.4039L66.5925 35.9973C65.0558 34.4608 62.9717 33.5977 60.7987 33.5977C58.6256 33.5977 56.5416 34.4608 55.0049 35.9973L33.5977 57.4045"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M37.0034 30.1982C40.7591 30.1982 43.8036 27.1536 43.8036 23.3979C43.8036 19.6422 40.7591 16.5977 37.0034 16.5977C33.2477 16.5977 30.2031 19.6422 30.2031 23.3979C30.2031 27.1536 33.2477 30.1982 37.0034 30.1982Z"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M64.1995 3H23.3979C19.6422 3 16.5977 6.04458 16.5977 9.80026V50.6018C16.5977 54.3575 19.6422 57.4021 23.3979 57.4021H64.1995C67.9552 57.4021 70.9997 54.3575 70.9997 50.6018V9.80026C70.9997 6.04458 67.9552 3 64.1995 3Z"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="product-img-info">
+                                <span><b>Upload clear picture of the event</b></span>
+                                <span>SVG, PNG, JPG or JPEG (rec. 700 x 430px)</span>
+                            </div>
+                            <div class="product-img-selected">
+                            </div>
+                        </div>
+                        <div class="br-btn product-img-btn">
+                            Browse
+                        </div>
+                    </label> -->
+                    {{ form.banner_image }}
+                </div>
+                <div class="information-textarea">
+                    {{ form.other_images.errors }}
+                    <span>Other Images</span>
+                    <!-- <label class="information-image" for="productImgs">
+                        <div class="product-img-section">
+                            <div class="product-img-logo">
+                                <svg width="74" height="74" viewBox="0 0 74 74" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M57.4021 70.9997H9.80026C7.99672 70.9997 6.26705 70.2833 4.99175 69.008C3.71645 67.7327 3 66.003 3 64.1995V16.5977"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M70.9991 40.4039L66.5925 35.9973C65.0558 34.4608 62.9717 33.5977 60.7987 33.5977C58.6256 33.5977 56.5416 34.4608 55.0049 35.9973L33.5977 57.4045"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M37.0034 30.1982C40.7591 30.1982 43.8036 27.1536 43.8036 23.3979C43.8036 19.6422 40.7591 16.5977 37.0034 16.5977C33.2477 16.5977 30.2031 19.6422 30.2031 23.3979C30.2031 27.1536 33.2477 30.1982 37.0034 30.1982Z"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M64.1995 3H23.3979C19.6422 3 16.5977 6.04458 16.5977 9.80026V50.6018C16.5977 54.3575 19.6422 57.4021 23.3979 57.4021H64.1995C67.9552 57.4021 70.9997 54.3575 70.9997 50.6018V9.80026C70.9997 6.04458 67.9552 3 64.1995 3Z"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="product-img-info">
+                                <span><b>Upload clear pictures of the event</b></span>
+                                <span>SVG, PNG, JPG or JPEG (rec. 700 x 430px)</span>
+                            </div>
+                            <div class="product-img-selected">
+                            </div>
+                        </div>
+                        <div class="br-btn product-img-btn">
+                            Browse
+                        </div>
+                    </label> -->
+                    {{ form.other_images }}
+                </div>
+                <div class="information-submit">
+                    <button type="submit" class="br-btn br-btn-gradient-left">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

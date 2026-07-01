@@ -1,0 +1,170 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% block content %}
+    <div class="page-body">
+        <div class="page-body-top add-form-top">
+            <div class="page-name">
+                <div class="page-name-ico fill-primary">
+                    <svg width="35" height="35" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32.9776 16.4844V18.0333C32.9619 21.1595 32.0007 24.2077 30.2201 26.7773C28.4396 29.3469 25.9232 31.3176 23.0018 32.4303C20.0803 33.543 16.8905 33.7456 13.8517 33.0115C10.8129 32.2774 8.06742 30.6409 5.9761 28.3172C3.88479 25.9935 2.54557 23.0914 2.1345 19.9924C1.72343 16.8933 2.25976 13.7424 3.67297 10.9539C5.08618 8.16533 7.31013 5.8697 10.0524 4.36877C12.7948 2.86783 15.9271 2.23185 19.0376 2.54443"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M11.2932 21.1309C11.2932 21.1309 13.6165 24.2286 17.4888 24.2286C21.361 24.2286 23.6843 21.1309 23.6843 21.1309"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.8423 13.3867H12.8568" stroke="white" stroke-width="3" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                        <path d="M22.1357 13.3867H22.1503" stroke="white" stroke-width="3" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                        <path d="M23.6846 7.19336H32.9779" stroke="white" stroke-width="3" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                        <path d="M28.3313 2.54492V11.8383" stroke="white" stroke-width="3" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>TZI’s Social Media Channels</span>
+            </div>
+            <button type="button" class="page-name-ico modal-ico fill-secondary" onclick="window.history.back()">
+                <svg width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13.5 25L2 13.5L13.5 2" stroke="white" stroke-width="3" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                    <path d="M25 13.5H2" stroke="white" stroke-width="3" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="information-container">
+            <form class="information-form social-form" action="{% url 'manage-socials' %}" method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="information social-information">
+                    <label for="{{ form.linkedin.id_for_label }}">
+                        <svg width="34" height="33" viewBox="0 0 34 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M23.1065 10.9727C25.6191 10.9727 28.0287 11.9708 29.8054 13.7474C31.5821 15.5241 32.5802 17.9338 32.5802 20.4463V31.499H26.2644V20.4463C26.2644 19.6088 25.9317 18.8056 25.3395 18.2134C24.7472 17.6212 23.944 17.2884 23.1065 17.2884C22.269 17.2884 21.4657 17.6212 20.8735 18.2134C20.2813 18.8056 19.9486 19.6088 19.9486 20.4463V31.499H13.6328V20.4463C13.6328 17.9338 14.6309 15.5241 16.4076 13.7474C18.1843 11.9708 20.5939 10.9727 23.1065 10.9727Z"
+                                  stroke="#EB69EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M7.31579 12.5527H1V31.5001H7.31579V12.5527Z" stroke="#EB69EB" stroke-width="2"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4.15789 7.81579C5.90195 7.81579 7.31579 6.40195 7.31579 4.65789C7.31579 2.91384 5.90195 1.5 4.15789 1.5C2.41384 1.5 1 2.91384 1 4.65789C1 6.40195 2.41384 7.81579 4.15789 7.81579Z"
+                                  stroke="#EB69EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Linked In
+                    </label>
+                    {{ form.linkedin }}
+                    {{ form.linkedin_url }}
+                    <div class="social-appear">
+                        {{ form.hide_linkedin }}
+                        <span>Hide this text from the website</span>
+                    </div>
+                </div>
+                <div class="information social-information">
+                    <label for="{{ form.twitter.id_for_label }}">
+                        <svg width="35" height="31" viewBox="0 0 35 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M34 1.5129C34 1.5129 32.845 4.97009 30.7 7.11026C33.34 23.5731 15.19 35.5909 1 26.2071C4.63 26.3718 8.26 25.2194 10.9 22.9146C2.65 20.4451 -1.475 10.7321 2.65 3.15918C6.28 7.43951 11.89 9.90894 17.5 9.74431C16.015 2.82992 24.1 -1.12115 29.05 3.48844C30.865 3.48844 34 1.5129 34 1.5129Z"
+                                  stroke="#EB69EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Twitter
+                    </label>
+                    {{ form.twitter }}
+                    {{ form.twitter_url }}
+                    <div class="social-appear">
+                        {{ form.hide_twitter }}
+                        <span>Hide this text from the website</span>
+                    </div>
+                </div>
+                <div class="information social-information">
+                    <label for="instagram">
+                        <svg width="30" height="31" viewBox="0 0 30 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 1.5H8C4.13401 1.5 1 4.63401 1 8.5V22.5C1 26.366 4.13401 29.5 8 29.5H22C25.866 29.5 29 26.366 29 22.5V8.5C29 4.63401 25.866 1.5 22 1.5Z"
+                                  stroke="#EB69EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M20.5994 14.6184C20.7722 15.7836 20.5732 16.9735 20.0307 18.019C19.4882 19.0646 18.6298 19.9124 17.5777 20.442C16.5255 20.9715 15.3332 21.1559 14.1703 20.9687C13.0074 20.7816 11.9331 20.2325 11.1002 19.3996C10.2673 18.5668 9.71822 17.4924 9.53109 16.3295C9.34396 15.1666 9.52829 13.9743 10.0579 12.9221C10.5874 11.87 11.4353 11.0117 12.4808 10.4692C13.5263 9.92666 14.7163 9.72765 15.8814 9.90042C17.0699 10.0767 18.1702 10.6305 19.0198 11.4801C19.8693 12.3296 20.4232 13.4299 20.5994 14.6184Z"
+                                  stroke="#EB69EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22.7002 7.80078H22.7142" stroke="#EB69EB" stroke-width="2" stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+                        </svg>
+                        Instagram
+                    </label>
+                    {{ form.instagram }}
+                    {{ form.instagram_url }}
+                    <div class="social-appear">
+                        {{ form.hide_instagram }}
+                        <span>Hide this text from the website</span>
+                    </div>
+                </div>
+                <div class="information social-information">
+                    <label for="facebook">
+                        <svg width="18" height="33" viewBox="0 0 18 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17 1.5H12.6364C10.7075 1.5 8.85767 2.29018 7.49377 3.6967C6.12987 5.10322 5.36364 7.01088 5.36364 9V13.5H1V19.5H5.36364V31.5H11.1818V19.5H15.5455L17 13.5H11.1818V9C11.1818 8.60218 11.3351 8.22064 11.6078 7.93934C11.8806 7.65804 12.2506 7.5 12.6364 7.5H17V1.5Z"
+                                  stroke="#EB69EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Facebook
+                    </label>
+                    {{ form.facebook }}
+                    {{ form.facebook_url }}
+                    <div class="social-appear">
+                        {{ form.hide_facebook }}
+                        <span>Hide this text from the website</span>
+                    </div>
+                </div>
+                <div class="information social-information">
+                    <label for="emailID">
+                        <svg width="34" height="29" viewBox="0 0 34 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M29.8 1.90039H4.2C2.43269 1.90039 1 3.33308 1 5.10039V24.3004C1 26.0677 2.43269 27.5004 4.2 27.5004H29.8C31.5673 27.5004 33 26.0677 33 24.3004V5.10039C33 3.33308 31.5673 1.90039 29.8 1.90039Z"
+                                  stroke="#EB69EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M33 6.70117L18.648 15.8212C18.154 16.1307 17.5829 16.2948 17 16.2948C16.4171 16.2948 15.846 16.1307 15.352 15.8212L1 6.70117"
+                                  stroke="#EB69EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Email ID
+                    </label>
+                    {{ form.email }}
+                    <div class="social-appear">
+                        {{ form.hide_email }}
+                        <span>Hide this text from the website</span>
+                    </div>
+                </div>
+                <div class="information social-information">
+                    <label for="contactNumber">
+                        <svg width="32" height="33" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M30.9991 23.9608V28.477C31.0008 28.8962 30.9147 29.3112 30.7464 29.6954C30.5781 30.0795 30.3313 30.4243 30.0218 30.7078C29.7122 30.9912 29.3467 31.207 28.9488 31.3413C28.5508 31.4756 28.1292 31.5255 27.7108 31.4878C23.0692 30.9844 18.6106 29.4015 14.6934 26.8662C11.0488 24.5549 7.95889 21.4711 5.64301 17.8338C3.09379 13.9065 1.50736 9.43512 1.01224 4.78192C0.974549 4.36563 1.02412 3.94607 1.1578 3.54994C1.29149 3.15381 1.50635 2.78981 1.78871 2.4811C2.07108 2.17239 2.41475 1.92574 2.79786 1.75685C3.18097 1.58796 3.59512 1.50054 4.01394 1.50015H8.53912C9.27115 1.49296 9.98083 1.75167 10.5359 2.22806C11.0909 2.70445 11.4534 3.36601 11.5559 4.08944C11.7469 5.53473 12.1011 6.95381 12.6118 8.31962C12.8147 8.85844 12.8586 9.44403 12.7383 10.007C12.618 10.57 12.3386 11.0867 11.933 11.496L10.0173 13.4079C12.1646 17.1767 15.2914 20.2973 19.0677 22.4403L20.9833 20.5284C21.3935 20.1237 21.9112 19.8448 22.4753 19.7247C23.0394 19.6046 23.6262 19.6485 24.1661 19.851C25.5346 20.3607 26.9565 20.7142 28.4046 20.9048C29.1374 21.008 29.8065 21.3763 30.2849 21.9398C30.7633 22.5032 31.0174 23.2225 30.9991 23.9608Z"
+                                  stroke="#EB69EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Contact Number
+                    </label>
+                    {{ form.contact_number }}
+                    <div class="social-appear">
+                        {{ form.hide_contact_number }}
+                        <span>Hide this text from the website</span>
+                    </div>
+                </div>
+                <div class="information-textarea social-information">
+                    <label for="address">
+                        <svg width="26" height="33" viewBox="0 0 26 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M25.0001 13.5C25.0001 20.9896 16.6916 28.7896 13.9016 31.1986C13.6416 31.3941 13.3252 31.4997 13 31.4997C12.6749 31.4997 12.3585 31.3941 12.0985 31.1986C9.30853 28.7896 1 20.9896 1 13.5C1 10.3174 2.26429 7.26518 4.51473 5.01473C6.76518 2.76429 9.81744 1.5 13 1.5C16.1827 1.5 19.2349 2.76429 21.4854 5.01473C23.7358 7.26518 25.0001 10.3174 25.0001 13.5Z"
+                                  stroke="#EB69EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13 18C15.4853 18 17.5 15.9853 17.5 13.5C17.5 11.0147 15.4853 9 13 9C10.5147 9 8.5 11.0147 8.5 13.5C8.5 15.9853 10.5147 18 13 18Z"
+                                  stroke="#EB69EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Address
+                    </label>
+                    {{ form.address }}
+                    {{ form.google_maps_url }}
+                    <div class="other-address-information">
+                        <div class="information social-information">
+                            {{ form.pincode }}
+                        </div>
+                        <div class="information social-information">
+                            {{ form.country }}
+                        </div>
+                        <div class="information social-information">
+                            {{ form.state }}
+                        </div>
+                    </div>
+                    <div class="social-appear">
+                        {{ form.hide_address }}
+                        <span>Hide this text from the website</span>
+                    </div>
+                </div>
+                <div class="information-submit">
+                    <button type="submit" class="br-btn br-btn-gradient-left">Apply & Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

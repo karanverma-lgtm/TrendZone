@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <section class="page-container supporting-page-container custom-container">
+        {% include 'navbar.html' %}
+        <div class="supporting-wrapper gsap-top-animation summer-container">
+            <h1 class="text-bg">{{ terms.title }}</h1>
+            <p>{{ terms.short_description }}</p>
+            {{ terms.page_content  | safe }}
+        </div>
+    </section>
+{% endblock %}

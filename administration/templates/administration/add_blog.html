@@ -1,0 +1,97 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% load tz %}
+{% block content %}
+    <div class="page-body">
+        <div class="page-body-top add-form-top">
+            <div class="page-name">
+                <div class="page-name-ico fill-primary">
+                    <svg width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.7378 3.5625H5.05285C4.24318 3.5625 3.46668 3.88414 2.89416 4.45666C2.32164 5.02918 2 5.80568 2 6.61535V27.9853C2 28.7949 2.32164 29.5715 2.89416 30.144C3.46668 30.7165 4.24318 31.0381 5.05285 31.0381H26.4228C27.2324 31.0381 28.009 30.7165 28.5815 30.144C29.154 29.5715 29.4756 28.7949 29.4756 27.9853V17.3003"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M25.4697 2.99137C26.077 2.38412 26.9006 2.04297 27.7593 2.04297C28.6181 2.04297 29.4417 2.38412 30.049 2.99137C30.6562 3.59862 30.9974 4.42222 30.9974 5.281C30.9974 6.13978 30.6562 6.96339 30.049 7.57064L16.2913 21.3298C15.9289 21.692 15.4811 21.9571 14.9893 22.1007L10.6039 23.3829C10.4725 23.4212 10.3333 23.4235 10.2007 23.3895C10.0682 23.3556 9.94724 23.2866 9.85049 23.1899C9.75375 23.0931 9.68479 22.9721 9.65083 22.8396C9.61688 22.7071 9.61917 22.5678 9.65748 22.4365L10.9397 18.0511C11.084 17.5596 11.3496 17.1124 11.712 16.7506L25.4697 2.99137Z"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>Add Blog</span>
+            </div>
+            <button type="button" class="page-name-ico modal-ico fill-secondary" onclick="window.history.back()">
+                <svg width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13.5 25L2 13.5L13.5 2" stroke="white" stroke-width="3" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                    <path d="M25 13.5H2" stroke="white" stroke-width="3" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="information-container">
+            <form class="information-form" action="{% url 'add-blog' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="information-textarea">
+                    <label for="{{ form.title.id_for_label}}">Title</label>
+                    <div class="title-wrapper">
+                        {{ form.title }}
+                        <button id="aiBtn" type="button" class="br-btn br-btn-secondary" onclick="generateAI()" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Generate using AI" data-bs-trigger="hover">
+                            <div class="loading-anime">
+                                <div class="custom-loader"></div>
+                            </div>
+                            <div class="loaded-text">
+                                <!-- <span>Generate using AI</span> -->
+                                 <img src="{% static 'a_assets/images/ai-btn.png' %}" alt="Generate using AI">
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div class="information-textarea information-mid">
+                    <label for="{{ form.subtitle.id_for_label }}">Subtitle</label>
+                    {{ form.subtitle }}
+                </div>
+                <div class="information">
+                    <label for="{{ form.writer.id_for_label }}">Writer Name</label>
+                    {{ form.writer }}
+                </div>
+                <div class="information-textarea">
+                    <span>Blog Image</span>
+                    <!-- <label class="information-image" for="{{ form.image.id_for_label }}">
+                        <div class="product-img-section">
+                            <div class="product-img-logo">
+                                <svg width="74" height="74" viewBox="0 0 74 74" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M57.4021 70.9997H9.80026C7.99672 70.9997 6.26705 70.2833 4.99175 69.008C3.71645 67.7327 3 66.003 3 64.1995V16.5977"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M70.9991 40.4039L66.5925 35.9973C65.0558 34.4608 62.9717 33.5977 60.7987 33.5977C58.6256 33.5977 56.5416 34.4608 55.0049 35.9973L33.5977 57.4045"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M37.0034 30.1982C40.7591 30.1982 43.8036 27.1536 43.8036 23.3979C43.8036 19.6422 40.7591 16.5977 37.0034 16.5977C33.2477 16.5977 30.2031 19.6422 30.2031 23.3979C30.2031 27.1536 33.2477 30.1982 37.0034 30.1982Z"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M64.1995 3H23.3979C19.6422 3 16.5977 6.04458 16.5977 9.80026V50.6018C16.5977 54.3575 19.6422 57.4021 23.3979 57.4021H64.1995C67.9552 57.4021 70.9997 54.3575 70.9997 50.6018V9.80026C70.9997 6.04458 67.9552 3 64.1995 3Z"
+                                          stroke="#949494" stroke-width="5" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="product-img-info">
+                                <span><b>Upload clear pictures of the product that best define its features and functions</b></span>
+                                <span>SVG, PNG, JPG or JPEG (rec. 700 x 430px)</span>
+                            </div>
+                            <div class="product-img-selected">
+                            </div>
+                        </div>
+                        <div class="br-btn product-img-btn">
+                            Browse
+                        </div>
+                    </label> -->
+                    {{ form.image }}
+                </div>
+                <div class="information-textarea">
+                    <label for="{{ form.content.id_for_label }}">Body Text</label>
+                   {{ form.content }}
+                </div>
+                <div class="information-submit">
+                    <button type="submit" class="br-btn br-btn-gradient-left">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

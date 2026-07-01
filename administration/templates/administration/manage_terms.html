@@ -1,0 +1,45 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% block content %}
+    <div class="page-body">
+        <div class="page-body-top">
+            <div class="page-name">
+                <div class="page-name-ico">
+                    <svg width="35" height="43" viewBox="0 0 35 43" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 36.0645V6.81445C2 5.52152 2.51361 4.28155 3.42785 3.36731C4.34209 2.45307 5.58207 1.93945 6.875 1.93945H31.25C31.7672 1.93945 32.2632 2.1449 32.6289 2.51059C32.9946 2.87629 33.2 3.37228 33.2 3.88945V38.9895C33.2 39.5066 32.9946 40.0026 32.6289 40.3683C32.2632 40.734 31.7672 40.9395 31.25 40.9395H6.875C5.58207 40.9395 4.34209 40.4258 3.42785 39.5116C2.51361 38.5974 2 37.3574 2 36.0645ZM2 36.0645C2 34.7715 2.51361 33.5315 3.42785 32.6173C4.34209 31.7031 5.58207 31.1895 6.875 31.1895H33.2"
+                              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9.7998 19.4902H25.3998" stroke="white" stroke-width="3" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                        <path d="M9.7998 11.6914H21.4998" stroke="white" stroke-width="3" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>Terms & Conditions Page Content</span>
+            </div>
+        </div>
+        <div class="information-container">
+            <form class="information-form" action="{% url 'manage-terms' %}" method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="information-textarea">
+                    {{ form.title.errors }}
+                    <label for="{{ form.title.id_for_label }}">Title</label>
+                    {{ form.title }}
+                </div>
+                <div class="information-textarea">
+                    {{ form.short_description.errors }}
+                    <label for="{{ form.short_description.id_for_label }}">Short Description</label>
+                    {{ form.short_description }}
+                </div>
+                <div class="information-textarea">
+                    {{ form.page_content.errors }}
+                    <label for="{{ form.page_content.id_for_label }}">Page Content</label>
+                    {{ form.page_content }}
+                </div>
+                <div class="information-submit">
+                    <button type="submit" class="br-btn br-btn-gradient-right">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

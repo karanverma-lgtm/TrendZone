@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <section class="contact-page-container">
+        <div class="contact-graphics">
+            <div class="contact-vid">
+                <video autoplay loop muted src="{% static 'assets/videos/landing-bg.mp4' %}"></video>
+            </div>
+            <div class="contact-info">
+                <a href="{% url 'index' %}" class="contact-logo">
+                    <svg width="159" height="44" viewBox="0 0 159 44" fill="none" xmlns="http://www.w3.org/2000/svg"
+                         xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <rect x="0.5" width="158" height="44" fill="url(#pattern0_829_24)"/>
+                        <defs>
+                            <pattern id="pattern0_829_24" patternContentUnits="objectBoundingBox" width="1" height="1">
+                                <use xlink:href="#image0_829_24"
+                                     transform="matrix(0.00483092 0 0 0.0173474 0 -0.00307422)"/>
+                            </pattern>
+                            <image id="image0_829_24" width="207" height="58"
+                                   xlink:href="data:image/png;base64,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"/>
+                        </defs>
+                    </svg>
+                </a>
+                <div class="contact-socials">
+                    {% if not social_media.hide_linkedin %}
+                        <a href="{{ social_media.linkedin_url }}" class="contact-social-link">
+                            <svg width="34" height="32" viewBox="0 0 34 32" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M23.1065 10.4727C25.6191 10.4727 28.0287 11.4708 29.8054 13.2474C31.5821 15.0241 32.5802 17.4338 32.5802 19.9463V30.999H26.2644V19.9463C26.2644 19.1088 25.9317 18.3056 25.3395 17.7134C24.7472 17.1212 23.944 16.7884 23.1065 16.7884C22.269 16.7884 21.4657 17.1212 20.8735 17.7134C20.2813 18.3056 19.9486 19.1088 19.9486 19.9463V30.999H13.6328V19.9463C13.6328 17.4338 14.6309 15.0241 16.4076 13.2474C18.1843 11.4708 20.5939 10.4727 23.1065 10.4727Z"
+                                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7.31579 12.0527H1V31.0001H7.31579V12.0527Z" stroke="white" stroke-width="2"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M4.15789 7.31579C5.90195 7.31579 7.31579 5.90195 7.31579 4.15789C7.31579 2.41384 5.90195 1 4.15789 1C2.41384 1 1 2.41384 1 4.15789C1 5.90195 2.41384 7.31579 4.15789 7.31579Z"
+                                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>{{ social_media.linkedin }}</span>
+                        </a>
+                    {% endif %}
+                    {% if not social_media.hide_twitter %}
+                        <a href="{{ social_media.twitter_url }}" class="contact-social-link">
+                            <svg width="35" height="30" viewBox="0 0 35 30" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M34 1.0129C34 1.0129 32.845 4.47009 30.7 6.61026C33.34 23.0731 15.19 35.0909 1 25.7071C4.63 25.8718 8.26 24.7194 10.9 22.4146C2.65 19.9451 -1.475 10.2321 2.65 2.65918C6.28 6.93951 11.89 9.40894 17.5 9.24431C16.015 2.32992 24.1 -1.62115 29.05 2.98844C30.865 2.98844 34 1.0129 34 1.0129Z"
+                                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>{{ social_media.twitter }}</span>
+                        </a>
+                    {% endif %}
+                    {% if not social_media.hide_email %}
+                        <a href="mailto:{{ social_media.email }}" class="contact-social-link">
+                            <svg width="34" height="28" viewBox="0 0 34 28" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M29.8 1.2002H4.2C2.43269 1.2002 1 2.63288 1 4.4002V23.6002C1 25.3675 2.43269 26.8002 4.2 26.8002H29.8C31.5673 26.8002 33 25.3675 33 23.6002V4.4002C33 2.63288 31.5673 1.2002 29.8 1.2002Z"
+                                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M33 6L18.648 15.12C18.154 15.4295 17.5829 15.5936 17 15.5936C16.4171 15.5936 15.846 15.4295 15.352 15.12L1 6"
+                                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>{{ social_media.email }}</span>
+                        </a>
+                    {% endif %}
+                    {% if not social_media.hide_contact_number %}
+                        <a href="tel:{{ social_media.contact_number }}" class="contact-social-link">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M30.9991 23.4608V27.977C31.0008 28.3962 30.9147 28.8112 30.7464 29.1954C30.5781 29.5795 30.3313 29.9243 30.0218 30.2078C29.7122 30.4912 29.3467 30.707 28.9488 30.8413C28.5508 30.9756 28.1292 31.0255 27.7108 30.9878C23.0692 30.4844 18.6106 28.9015 14.6934 26.3662C11.0488 24.0549 7.95889 20.9711 5.64301 17.3338C3.09379 13.4065 1.50736 8.93512 1.01224 4.28192C0.974549 3.86563 1.02412 3.44607 1.1578 3.04994C1.29149 2.65381 1.50635 2.28981 1.78871 1.9811C2.07108 1.67239 2.41475 1.42574 2.79786 1.25685C3.18097 1.08796 3.59512 1.00054 4.01394 1.00015H8.53912C9.27115 0.992955 9.98083 1.25167 10.5359 1.72806C11.0909 2.20445 11.4534 2.86601 11.5559 3.58944C11.7469 5.03473 12.1011 6.45381 12.6118 7.81962C12.8147 8.35844 12.8586 8.94403 12.7383 9.507C12.618 10.07 12.3386 10.5867 11.933 10.996L10.0173 12.9079C12.1646 16.6767 15.2914 19.7973 19.0677 21.9403L20.9833 20.0284C21.3935 19.6237 21.9112 19.3448 22.4753 19.2247C23.0394 19.1046 23.6262 19.1485 24.1661 19.351C25.5346 19.8607 26.9565 20.2142 28.4046 20.4048C29.1374 20.508 29.8065 20.8763 30.2849 21.4398C30.7633 22.0032 31.0174 22.7225 30.9991 23.4608Z"
+                                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>+91-{{ social_media.contact_number }}</span>
+                        </a>
+                    {% endif %}
+                    {% if not social_media.facebook %}
+                        <a href="{{ social_media.facebook_url }}" class="contact-social-link">
+                            <svg width="18" height="32" viewBox="0 0 18 32" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 1H12.6364C10.7075 1 8.85767 1.79018 7.49377 3.1967C6.12987 4.60322 5.36364 6.51088 5.36364 8.5V13H1V19H5.36364V31H11.1818V19H15.5455L17 13H11.1818V8.5C11.1818 8.10218 11.3351 7.72064 11.6078 7.43934C11.8806 7.15804 12.2506 7 12.6364 7H17V1Z"
+                                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>{{ social_media.facebook }}</span>
+                        </a>
+                    {% endif %}
+                    {% if not social_media.hide_instagram %}
+                        <a href="{{ social_media.instagram_url }}" class="contact-social-link">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 1H8C4.13401 1 1 4.13401 1 8V22C1 25.866 4.13401 29 8 29H22C25.866 29 29 25.866 29 22V8C29 4.13401 25.866 1 22 1Z"
+                                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M20.6004 14.1184C20.7731 15.2836 20.5741 16.4735 20.0316 17.519C19.4891 18.5646 18.6308 19.4124 17.5786 19.942C16.5265 20.4715 15.3342 20.6559 14.1713 20.4687C13.0083 20.2816 11.934 19.7325 11.1011 18.8996C10.2683 18.0668 9.7192 16.9924 9.53207 15.8295C9.34494 14.6666 9.52926 13.4743 10.0588 12.4221C10.5884 11.37 11.4362 10.5117 12.4817 9.96916C13.5273 9.42666 14.7172 9.22765 15.8824 9.40042C17.0709 9.57666 18.1712 10.1305 19.0207 10.9801C19.8703 11.8296 20.4241 12.9299 20.6004 14.1184Z"
+                                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M22.6992 7.2998H22.7132" stroke="white" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                            <span>{{ social_media.instagram }}</span>
+                        </a>
+                    {% endif %}
+                    {% if not social_media.hide_address %}
+                        <a href="{{ social_media.google_maps_url }}" class="contact-social-link">
+                            <svg width="26" height="32" viewBox="0 0 26 32" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M25.0001 13C25.0001 20.4896 16.6916 28.2896 13.9016 30.6986C13.6416 30.8941 13.3252 30.9997 13 30.9997C12.6749 30.9997 12.3585 30.8941 12.0985 30.6986C9.30853 28.2896 1 20.4896 1 13C1 9.81744 2.26429 6.76518 4.51473 4.51473C6.76518 2.26429 9.81744 1 13 1C16.1827 1 19.2349 2.26429 21.4854 4.51473C23.7358 6.76518 25.0001 9.81744 25.0001 13Z"
+                                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M13 17.5C15.4853 17.5 17.5 15.4853 17.5 13C17.5 10.5147 15.4853 8.5 13 8.5C10.5147 8.5 8.5 10.5147 8.5 13C8.5 15.4853 10.5147 17.5 13 17.5Z"
+                                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>{{ social_media.address }}, {{ social_media.pincode }}, {{ social_media.state.name_ascii }}, {{ social_media.country }}</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="contact-text">
+            <h1 class="text-bg">Got Ideas? We’ve Got the skills. Let’s Connect</h1>
+            <p>Our team is just a click, call, or chat away. Let’s make your Trendzone experience smooth, seamless, and
+                stress-free!</p>
+            <form action="{% url 'contact' %}" method="post" class="contact-form">
+                {% csrf_token %}
+                <div class="tzi-form-information">
+                    <label for="contactName">Name</label>
+                    {{ form.name }}
+                </div>
+                <div class="tzi-form-information">
+                    <label for="contactEmail">Email Address</label>
+                    {{ form.email }}
+                </div>
+                <div class="tzi-form-information">
+                    <label for="contactNumber">Contact Number</label>
+                    {{ form.contact_number }}
+                </div>
+                <div class="tzi-form-information">
+                    <label for="contactMessage">Message</label>
+                    {{ form.message }}
+                </div>
+                <div class="tzi-form-check">
+                    <input type="checkbox" required>
+                    <span>I agree to Trendzone India’s privacy policies</span>
+                </div>
+                <div class="tzi-form-information">
+                    <button type="submit" class="tzi-btn tzi gradient-btn">Submit</button>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}
